@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Central Nurses LLC — Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0b1e3d;--navy2:#122550;--navy3:#1a3366;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:#fdf3d0;
+  --teal:#0891b2;--teal2:#06b6d4;--teal3:#e0f9fd;
+  --white:#ffffff;--cream:#f9f7f4;--light:#f3f1ee;
+  --text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--border2:#d1d5db;
+  --green:#16a34a;--gbg:#f0fdf4;--g2:#15803d;
+  --red:#dc2626;--rbg:#fef2f2;
+  --orange:#ea580c;--obg:#fff7ed;
+  --rn:#1e3a8a;--rn2:#3b82f6;--rnbg:#eff6ff;
+  --lpn:#14532d;--lpn2:#16a34a;--lpnbg:#f0fdf4;
+  --cna:#581c87;--cna2:#9333ea;--cnabg:#faf5ff;
+  --cma:#7c2d12;--cma2:#ea580c;--cmabg:#fff7ed;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(11,30,61,.06);
+  --shadow-md:0 4px 20px rgba(11,30,61,.1);
+  --shadow-lg:0 12px 48px rgba(11,30,61,.14);
+  --r:10px;--r2:14px;--r3:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+
+/* LOGO */
+.logo-img{height:38px;width:auto;object-fit:contain;}
+.logo-img-lg{height:52px;width:auto;object-fit:contain;}
+.logo-fallback{display:flex;align-items:center;gap:8px;}
+.logo-fallback-ic{width:38px;height:38px;background:var(--navy);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-fallback-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);}
+
+/* TOASTS */
+#toasts{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);animation:tIn .3s cubic-bezier(.34,1.56,.64,1);max-width:320px;pointer-events:all;}
+.toast.ok{background:var(--green);color:#fff;}
+.toast.err{background:var(--red);color:#fff;}
+.toast.info{background:var(--navy);color:#fff;}
+@keyframes tIn{from{opacity:0;transform:translateX(18px);}to{opacity:1;transform:none;}}
+
+/* OVERLAYS */
+.ov{position:fixed;inset:0;background:rgba(11,30,61,.55);backdrop-filter:blur(8px);z-index:800;display:none;align-items:center;justify-content:center;padding:16px;}
+.ov.open{display:flex;}
+.modal{background:#fff;border-radius:var(--r3);width:100%;max-width:480px;box-shadow:var(--shadow-lg);position:relative;animation:mPop .25s cubic-bezier(.34,1.56,.64,1);max-height:93vh;overflow-y:auto;border:1px solid var(--border);}
+.modal-wide{max-width:820px;}.modal-xl{max-width:1060px;}
+@keyframes mPop{from{opacity:0;transform:scale(.95) translateY(-8px);}to{opacity:1;transform:none;}}
+.mh{padding:28px 28px 0;position:sticky;top:0;background:#fff;z-index:2;border-radius:var(--r3) var(--r3) 0 0;}
+.mh h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.mh p{color:var(--muted);font-size:13px;}
+.mb{padding:18px 28px 28px;}
+.mc{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;border:none;background:var(--light);color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.mc:hover{background:var(--border2);color:var(--navy);}
+
+/* FORMS */
+.fi{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fi label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.fi input,.fi select,.fi textarea{padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text);outline:none;transition:border-color .14s,box-shadow .14s;width:100%;background:#fff;}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,30,61,.07);}
+.fi input::placeholder,.fi textarea::placeholder{color:#c4c9d4;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.pw-w{position:relative;}.pw-w input{padding-right:44px;}
+.pw-t{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:11.5px;font-weight:600;transition:color .14s;}
+.pw-t:hover{color:var(--navy);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 20px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;border:none;transition:all .16s;white-space:nowrap;}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy2);box-shadow:0 4px 16px rgba(11,30,61,.25);transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);}
+.btn-gold:hover{box-shadow:0 4px 18px rgba(201,168,76,.35);transform:translateY(-1px);}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:var(--teal2);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+.btn-light{background:var(--light);color:var(--text);border:1.5px solid var(--border);}
+.btn-light:hover{background:var(--border);border-color:var(--border2);}
+.btn-danger{background:var(--rbg);color:var(--red);border:1.5px solid #fecaca;}
+.btn-danger:hover{background:var(--red);color:#fff;}
+.btn-success{background:var(--gbg);color:var(--g2);border:1.5px solid #bbf7d0;}
+.btn-success:hover{background:var(--green);color:#fff;}
+.btn-purple{background:#faf5ff;color:var(--cna2);border:1.5px solid #e9d5ff;}
+.btn-purple:hover{background:var(--cna2);color:#fff;}
+.btn-sm{padding:5px 13px;font-size:12px;border-radius:7px;}
+.btn-lg{padding:13px 28px;font-size:15px;}
+.btn-full{width:100%;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;}
+.spin{display:inline-block;width:14px;height:14px;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .65s linear infinite;}
+.spin-d{width:22px;height:22px;border-color:var(--border);border-top-color:var(--navy);}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:50px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+.b-active{background:var(--gbg);color:var(--g2);}
+.b-inactive{background:var(--light);color:var(--muted);}
+.b-admin{background:var(--gold3);color:#92650a;}
+.b-emp{background:var(--teal3);color:var(--teal);}
+.b-rn{background:var(--rnbg);color:var(--rn2);}
+.b-lpn{background:var(--lpnbg);color:var(--lpn2);}
+.b-cna{background:var(--cnabg);color:var(--cna2);}
+.b-cma{background:var(--cmabg);color:var(--cma2);}
+.b-pending{background:var(--obg);color:var(--orange);}
+.b-approved{background:var(--gbg);color:var(--g2);}
+.b-rejected{background:var(--rbg);color:var(--red);}
+.b-waived{background:#faf5ff;color:var(--cna2);}
+
+/* ═══ PUBLIC SITE ═══ */
+#site{display:block;}#dash{display:none;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .14s;}
+.nav-links a:hover{color:var(--navy);}
+.nav-cta{background:var(--navy);color:#fff;border:none;padding:9px 20px;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .16s;}
+.nav-cta:hover{background:var(--navy2);box-shadow:0 4px 14px rgba(11,30,61,.2);}
+
+.hero{min-height:100vh;padding:108px 5% 76px;display:flex;align-items:center;background:linear-gradient(160deg,#fff 55%,var(--cream) 100%);position:relative;overflow:hidden;}
+.hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(11,30,61,.05) 1px,transparent 0);background-size:28px 28px;pointer-events:none;}
+.hero-inner{max-width:1140px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--teal3);color:var(--teal);border:1px solid rgba(8,145,178,.18);padding:5px 13px 5px 8px;border-radius:50px;font-size:11.5px;font-weight:700;letter-spacing:.3px;margin-bottom:20px;}
+.hero-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5.5vw,66px);font-weight:700;color:var(--navy);line-height:1.04;letter-spacing:-1px;margin-bottom:18px;}
+.hero h1 em{color:var(--teal);font-style:italic;}
+.hero-sub{color:var(--muted);font-size:15.5px;line-height:1.78;margin-bottom:34px;max-width:480px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-card{background:#fff;border-radius:var(--r3);box-shadow:var(--shadow-lg);padding:26px;border:1px solid var(--border);}
+.hc-top{display:flex;align-items:center;gap:11px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.hc-ic{width:40px;height:40px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hc-title{font-size:14px;font-weight:700;color:var(--navy);}
+.hc-sub{font-size:11.5px;color:var(--muted);}
+.hc-item{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);}
+.hc-item:last-of-type{border-bottom:none;}
+.hc-check{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.hc-item span{color:var(--muted);font-size:13px;line-height:1.4;}
+
+.stats-bar{background:var(--navy);display:grid;grid-template-columns:repeat(3,1fr);}
+.stat{padding:30px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.1);}
+.stat:last-child{border:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;}
+.stat-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.4);margin-top:5px;}
+
+.section{padding:86px 5%;}
+.sec-in{max-width:1140px;margin:0 auto;}
+.sec-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:9px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(27px,3.8vw,46px);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:12px;}
+.sec-sub{color:var(--muted);font-size:14.5px;line-height:1.75;max-width:520px;}
+
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+.service-card{background:#fff;border-radius:var(--r2);border:1px solid var(--border);padding:26px;transition:all .22s;}
+.service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.service-card-ic{font-size:30px;margin-bottom:13px;}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.service-card p{color:var(--muted);font-size:13.5px;line-height:1.65;}
+
+.join-sec{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);position:relative;overflow:hidden;}
+.join-dots{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 0);background-size:24px 24px;}
+.join-in{max-width:680px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.join-in h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,52px);font-weight:700;color:#fff;margin-bottom:14px;}
+.join-in p{color:rgba(255,255,255,.55);font-size:15.5px;line-height:1.78;margin-bottom:30px;}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.av-item{background:var(--cream);border-radius:var(--r);padding:14px 16px;border:1px solid var(--border);}
+.av-item h4{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.av-item p{font-size:12px;color:var(--muted);line-height:1.55;}
+
+.testi-inner{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px;}
+.testi{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:24px;transition:all .2s;}
+.testi:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.testi-stars{color:var(--gold);font-size:15px;margin-bottom:12px;}
+.testi-text{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:18px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:#fff;}
+.testi-name{font-size:14px;font-weight:700;color:var(--navy);}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:44px;}
+.ci{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:13.5px;}
+.ci-ic{width:36px;height:36px;background:var(--cream);border-radius:9px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;}
+
+.site-footer{background:var(--navy);padding:52px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;max-width:1140px;margin:0 auto;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1);}
+.f-brand{font-family:'Cormorant Garamond',serif;color:var(--gold2);font-size:22px;font-weight:700;margin-bottom:12px;}
+.f-desc{color:rgba(255,255,255,.45);font-size:13.5px;line-height:1.75;max-width:320px;}
+.f-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.4);margin-bottom:14px;}
+.f-links{display:flex;flex-direction:column;gap:10px;}
+.f-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:13.5px;transition:color .14s;}
+.f-links a:hover{color:#fff;}
+.f-bottom{max-width:1140px;margin:0 auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.f-copy{color:rgba(255,255,255,.25);font-size:12px;}
+
+/* ═══ DASHBOARD ═══ */
+#dash{flex-direction:column;min-height:100vh;}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:400;}
+.tb-logo{display:flex;align-items:center;gap:10px;}
+.tb-logo-text{font-family:'Cormorant Garamond',serif;color:var(--navy);font-size:19px;font-weight:700;}
+.tb-right{display:flex;align-items:center;gap:12px;}
+.u-chip{background:var(--cream);border:1.5px solid var(--border);border-radius:50px;padding:4px 14px 4px 5px;display:flex;align-items:center;gap:9px;}
+.u-av{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;}
+.u-name{color:var(--navy);font-size:12.5px;font-weight:700;}
+.u-id{color:var(--muted);font-size:10.5px;}
+.u-role{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:50px;}
+.r-admin{background:var(--gold3);color:#92650a;}
+.r-emp{background:var(--teal3);color:var(--teal);}
+.tb-signout{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;transition:all .14s;}
+.tb-signout:hover{border-color:var(--navy);color:var(--navy);}
+
+.d-layout{display:flex;flex:1;min-height:calc(100vh - 60px);}
+.sidebar{width:215px;background:#fff;border-right:1px solid var(--border);padding:12px 0;flex-shrink:0;overflow-y:auto;}
+.sb-sec{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);padding:14px 16px 5px;opacity:.7;}
+.sbi{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:500;transition:all .14s;border-left:2.5px solid transparent;}
+.sbi:hover{color:var(--navy);background:var(--cream);}
+.sbi.active{color:var(--navy);background:#f0f4ff;border-left-color:var(--navy);}
+.sbi-ic{font-size:15px;width:18px;text-align:center;flex-shrink:0;opacity:.65;}
+.sbi.active .sbi-ic{opacity:1;}
+.sbi-disc{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+.main{flex:1;padding:24px;overflow-y:auto;background:var(--cream);}
+.pg{display:none;animation:pgIn .2s ease;}
+.pg.on{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:none;}}
+.pg-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.pg-sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+
+.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px;}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:17px;box-shadow:var(--shadow);transition:all .2s;position:relative;overflow:hidden;}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.kpi-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:7px;}
+.kpi-val{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--navy);line-height:1;}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+
+.gc{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow);}
+.gc-head{padding:13px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;background:#fafaf8;}
+.gc-head h3{font-size:14px;font-weight:700;color:var(--navy);}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{background:#f8f7f4;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:9px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border);}
+td{padding:10px 14px;border-bottom:1px solid #f3f4f6;font-size:13px;color:var(--text);vertical-align:middle;}
+tr:hover td{background:#fafaf8;}
+tr:last-child td{border-bottom:none;}
+
+.sw{position:relative;}
+.sw input{padding:8px 12px 8px 34px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .14s;width:220px;background:#fff;}
+.sw input:focus{border-color:var(--navy);}
+.sw::before{content:'⌕';position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none;}
+.gap{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.fcard{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:16px;box-shadow:var(--shadow);}
+.fcard h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:13px;}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px;}
+.empty{text-align:center;padding:44px 18px;color:var(--muted);}
+.empty p{font-size:13.5px;margin-top:8px;}
+
+.cok{color:var(--g2);font-weight:700;}
+.cwarn{color:var(--orange);font-weight:700;}
+.cbad{color:var(--red);font-weight:700;}
+.cna-c{color:var(--muted);}
+
+.clock-hero{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:var(--r3);padding:48px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);}
+.clock-hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 0);background-size:22px 22px;}
+.clock-time{font-family:'Cormorant Garamond',serif;font-size:76px;font-weight:700;color:var(--gold2);letter-spacing:-2px;line-height:1;position:relative;z-index:1;}
+.clock-date{color:rgba(255,255,255,.45);font-size:13.5px;margin:8px 0 32px;position:relative;z-index:1;}
+.clk-btn{position:relative;z-index:1;padding:14px 52px;border-radius:12px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:all .22s;}
+.clk-in{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 4px 20px rgba(22,163,74,.35);}
+.clk-out{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 4px 20px rgba(220,38,38,.35);}
+.clk-btn:disabled{opacity:.45;cursor:not-allowed;}
+.clock-status{color:rgba(255,255,255,.4);font-size:13px;margin-top:13px;position:relative;z-index:1;}
+
+.emp-hero{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:var(--r2);padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.emp-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.emp-av-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:#fff;}
+.emp-av-meta{color:rgba(255,255,255,.45);font-size:12.5px;margin-top:2px;}
+.detail-sec{margin-bottom:14px;}
+.detail-sec-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:7px;}
+.di{background:var(--cream);border:1px solid var(--border);border-radius:9px;padding:9px 12px;}
+.di.full{grid-column:1/-1;}
+.di label{display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:2px;}
+.di span{font-size:11px;color:var(--text);font-weight:600;line-height:1.3;display:block;}
+
+/* DOC VIEWER */
+.doc-viewer-wrap{background:#1e293b;border-radius:var(--r2);overflow:hidden;margin-top:14px;}
+.doc-viewer-bar{background:#0f172a;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.doc-viewer-bar span{color:rgba(255,255,255,.6);font-size:12.5px;}
+.doc-iframe{width:100%;height:540px;border:none;background:#fff;}
+.doc-img-viewer{width:100%;max-height:540px;object-fit:contain;display:block;background:#0f172a;}
+
+/* DOC UPLOAD */
+.doc-drop{border:2px dashed var(--border2);border-radius:var(--r2);padding:36px 26px;text-align:center;cursor:pointer;transition:all .2s;background:var(--cream);}
+.doc-drop:hover,.doc-drop.drag-over{border-color:var(--navy);background:var(--light);}
+.doc-drop p{color:var(--muted);font-size:13px;margin-top:7px;}
+
+/* INVOICE STYLES */
+.inv-wrap{background:#fff;border-radius:var(--r2);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.inv-toolbar{background:#f8f7f3;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.iab{padding:7px 15px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;border:none;transition:all .14s;}
+.iab-save{background:var(--gold);color:var(--navy);}.iab-save:hover{background:var(--gold2);}
+.iab-print{background:var(--navy);color:#fff;}.iab-print:hover{background:var(--navy2);}
+.iab-clear{background:var(--light);color:var(--muted);border:1.5px solid var(--border);}.iab-clear:hover{background:var(--border);}
+
+.config-banner{background:#fff7ed;border:2px solid var(--orange);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.config-banner h4{font-size:14px;font-weight:700;color:var(--orange);}
+.config-banner p{font-size:12px;color:var(--muted);margin-top:3px;}
+
+/* NEW APPLICANT BANNER */
+.new-app-banner{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid var(--gold);border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.new-app-banner h4{font-size:14px;font-weight:700;color:#92400e;}
+.new-app-banner p{font-size:12px;color:#78350f;margin-top:2px;}
+
+@media print{
+  #site,#dash>.topbar,.sidebar,.fcard,.krow,.inv-toolbar,#toasts,.gc{display:none!important;}
+  #dash{display:block!important;}.pg{display:none!important;}
+  #pg-invoices{display:block!important;}
+  .inv-wrap{box-shadow:none;border:none;}
+  body{background:#fff!important;}
+}
+@media(max-width:900px){
+  .nav-links a{display:none;}
+  .hero-inner{grid-template-columns:1fr;}.hero-card{display:none;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .service-grid{grid-template-columns:1fr 1fr;}
+  .testi-inner,.about-grid,.cg,.footer-grid{grid-template-columns:1fr;}
+  .sidebar{width:52px;}.sbi span,.sb-sec{display:none;}
+  .main{padding:13px;}
+}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- ═══ PUBLIC SITE ═══ -->
+<div id="site">
+<nav class="nav">
+  <a class="nav-logo" href="#">
+    <img src="logo.png" alt="Central Nurses LLC" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div class="logo-fallback" style="display:none;">
+      <div class="logo-fallback-ic">
+        <svg width="22" height="22" viewBox="0 0 42 42" fill="none"><path d="M21 8v26M8 21h26" stroke="#c9a84c" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="logo-fallback-text">Central Nurses LLC</div>
+        <div class="nav-logo-sub">Wichita, Kansas</div>
+      </div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#join">Careers</a>
+    <a href="#contact">Contact</a>
+    <button class="nav-cta" onclick="openOv('ov-login')">Staff Portal</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>Wichita, Kansas · +1(316) 806-5951</div>
+      <h1>Your Most<br/>Trusted <em>Nursing</em><br/>Staffing Partner.</h1>
+      <p class="hero-sub">Central Nurses LLC is the most reliable staffing agency in the greater Central Kansas area — providing excellent care solutions to patients and residents in all healthcare settings.</p>
+      <div class="hero-btns">
+        <button class="btn btn-navy btn-lg" onclick="openOv('ov-register')">Join Our Team</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-top">
+        <div class="hc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg></div>
+        <div><div class="hc-title">Why Central Nurses</div><div class="hc-sub">Trusted by 50+ facilities across Kansas</div></div>
+      </div>
+      <div class="hc-item"><div class="hc-check" style="background:#f0fdf4;color:#16a34a;">✓</div><span>Fully credentialed and background-checked staff</span></div>
+      <div class="hc-item"><div class="hc-check" style="background:#e0f9fd;color:#0891b2;">✓</div><span>Same-day and next-day placement available</span></div>
+      <div class="hc-item"><div class="hc-check" style="background:#fdf3d0;color:#c9a84c;">✓</div><span>RNs, LPNs, CNAs and CMAs on demand</span></div>
+      <div class="hc-item"><div class="hc-check" style="background:#f0fdf4;color:#16a34a;">✓</div><span>Automated credential tracking and reminders</span></div>
+      <div class="hc-item"><div class="hc-check" style="background:#eff6ff;color:#3b82f6;">✓</div><span>Digital document review and compliance system</span></div>
+      <button style="margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;" onclick="openOv('ov-register')">Create Your Account →</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Partner Facilities</div></div>
+  <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Support Available</div></div>
+  <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Years Experience</div></div>
+</div>
+
+<div class="section" id="services">
+  <div class="sec-in">
+    <div class="sec-tag">What We Offer</div>
+    <div class="sec-title">Our Staffing Services</div>
+    <div class="sec-sub">Elite healthcare professionals ready for placement across all care settings in Wichita and across Kansas.</div>
+    <div class="service-grid">
+      <div class="service-card"><div class="service-card-ic">👩‍⚕️</div><h3>Registered Nurses</h3><p>Board-certified RNs for ICU, ER, med-surg, and specialty departments.</p></div>
+      <div class="service-card"><div class="service-card-ic">💊</div><h3>Licensed Practical Nurses</h3><p>LPNs for long-term care, rehabilitation, and outpatient facilities.</p></div>
+      <div class="service-card"><div class="service-card-ic">🩺</div><h3>Certified Nursing Assistants</h3><p>Skilled CNAs providing daily patient care and support.</p></div>
+      <div class="service-card"><div class="service-card-ic">🔬</div><h3>Certified Medical Assistants</h3><p>CMAs offering clinical and administrative support for clinics and practices.</p></div>
+      <div class="service-card"><div class="service-card-ic">⚡</div><h3>Per Diem Staffing</h3><p>Flexible same-day and next-day coverage for urgent call-outs.</p></div>
+      <div class="service-card"><div class="service-card-ic">✈️</div><h3>Travel Nursing</h3><p>Contract travel nurses for 8 to 26 week assignments across the region.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="about" style="background:var(--cream);border-top:1px solid var(--border);">
+  <div class="sec-in">
+    <div class="about-grid">
+      <div>
+        <div class="sec-tag">Who We Are</div>
+        <div class="sec-title">Kansas's Most Trusted Staffing Partner</div>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:14px;">Central Nurses is the most reliable and trustworthy Staffing Agency in the greater Central Kansas area — providing excellent care solutions to patients and residents in all healthcare settings.</p>
+        <div class="about-values">
+          <div class="av-item"><h4>Our Mission</h4><p>Delivering quality services through efficient and professional staffing solutions.</p></div>
+          <div class="av-item"><h4>Our Vision</h4><p>To be the most preferred recruitment and staffing agency by both clients and candidates.</p></div>
+          <div class="av-item"><h4>Our Values</h4><p>Integrity and honesty represent the foundations of all operations.</p></div>
+          <div class="av-item"><h4>Equal Opportunity</h4><p>We provide equal opportunity employment to all qualified candidates.</p></div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:var(--r3);display:flex;align-items:center;justify-content:center;min-height:320px;padding:40px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--gold2);">10+</div>
+          <div style="color:rgba(255,255,255,.55);font-size:13px;margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Years of Excellence</div>
+          <div style="margin-top:20px;display:flex;gap:16px;justify-content:center;">
+            <div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;">50+</div><div style="color:rgba(255,255,255,.4);font-size:11px;font-weight:600;">Facilities</div></div>
+            <div style="text-align:center;"><div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;">62+</div><div style="color:rgba(255,255,255,.4);font-size:11px;font-weight:600;">Staff</div></div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;">
+            <span class="badge b-rn">RN</span><span class="badge b-lpn">LPN</span><span class="badge b-cna">CNA</span><span class="badge b-cma">CMA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="testimonials">
+  <div class="sec-in">
+    <div class="sec-tag">What They Say</div>
+    <div class="sec-title">Staff Reviews</div>
+    <div class="testi-inner">
+      <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"Your services are the best and I would recommend anyone to partner with you for quality services."</p><div class="testi-author"><div class="testi-av" style="background:#1e3a8a;">S</div><div><div class="testi-name">Sparkle</div></div></div></div>
+      <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"I just wanted to let you know that you guys do a really good job. I'm glad I decided to work with you."</p><div class="testi-author"><div class="testi-av" style="background:#166534;">A</div><div><div class="testi-name">Allison</div></div></div></div>
+      <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"Currently working with Central Nurses — it is the best Staffing Agency. Join us to provide the best care!"</p><div class="testi-author"><div class="testi-av" style="background:#581c87;">P</div><div><div class="testi-name">Pruddy</div></div></div></div>
+      <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"From day one the recruiting team has been awesome people! The best job I've had in a very long time."</p><div class="testi-author"><div class="testi-av" style="background:#7c2d12;">A</div><div><div class="testi-name">Amanda</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section join-sec" id="join">
+  <div class="join-dots"></div>
+  <div class="join-in">
+    <div class="sec-tag" style="color:#67e8f9;justify-content:center;">Careers</div>
+    <h2>Join Our Growing Team</h2>
+    <p>When you find the job that really suits you, it doesn't feel like work. At Central Nurses, we are committed to finding opportunities that work with your abilities, schedule and experience. Expect better pay, flexibility, and great benefits.</p>
+    <button class="btn btn-gold btn-lg" onclick="openOv('ov-register')">Submit Application</button>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <div class="sec-in">
+    <div class="sec-tag">Get In Touch</div>
+    <div class="sec-title">Contact Us</div>
+    <div class="cg">
+      <div>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:22px;">Have a staffing need or want to join our team? Our dedicated team is ready to assist you.</p>
+        <div class="ci"><div class="ci-ic">📍</div><span>629 S Longfellow Street, Wichita, KS 67207</span></div>
+        <div class="ci"><div class="ci-ic">✉</div><span>Info@Centralnurses.com</span></div>
+        <div class="ci"><div class="ci-ic">📞</div><span>+1(316) 806-5951</span></div>
+        <div class="ci"><div class="ci-ic">🕐</div><span>Mon–Fri: 8:00 AM – 5:00 PM</span></div>
+      </div>
+      <div>
+        <div class="fi"><label>Your Name</label><input type="text" id="cn" placeholder="Jane Doe"/></div>
+        <div class="fi"><label>Email Address</label><input type="email" id="ce" placeholder="you@example.com"/></div>
+        <div class="fi"><label>Subject</label><select id="cs"><option>I need nurses for my facility</option><option>I want to join as a nurse</option><option>General inquiry</option></select></div>
+        <div class="fi"><label>Message</label><textarea id="cm" rows="4" style="resize:vertical;min-height:100px;"></textarea></div>
+        <button class="btn btn-navy btn-full" onclick="sendContact()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div style="margin-bottom:12px;">
+        <img src="logo.png" alt="Central Nurses LLC" style="height:44px;width:auto;object-fit:contain;filter:brightness(0) invert(1);" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <div class="f-brand" style="display:none;">Central Nurses LLC</div>
+      </div>
+      <p class="f-desc">Central Nurses is the most reliable and trustworthy Staffing Agency in the greater Central Kansas area — providing excellent care solutions to patients and residents in all healthcare settings.</p>
+    </div>
+    <div>
+      <div class="f-head">Quick Links</div>
+      <div class="f-links"><a href="#services">Services</a><a href="#about">About Us</a><a href="#join">Careers</a><a href="#contact">Contact</a></div>
+    </div>
+    <div>
+      <div class="f-head">Contact</div>
+      <div style="color:rgba(255,255,255,.45);font-size:13px;line-height:1.9;">629 S Longfellow Street<br/>Wichita, KS 67207<br/>Info@Centralnurses.com<br/>+1(316) 806-5951</div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <div class="f-copy">© 2025 Central Nurses LLC · All Rights Reserved</div>
+    <div class="f-copy">Powered by Supabase</div>
+  </div>
+</footer>
+</div>
+
+<!-- AUTH MODALS -->
+<div class="ov" id="ov-login">
+  <div class="modal">
+    <button class="mc" onclick="closeOv('ov-login')">×</button>
+    <div class="mh"><h2>Welcome Back</h2><p>Sign in to your staff account</p></div>
+    <div class="mb">
+      <div class="fi"><label>Email Address</label><input type="email" id="l-em" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div class="fi"><label>Password</label><div class="pw-w"><input type="password" id="l-pw" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/><button class="pw-t" onclick="togglePw('l-pw',this)">show</button></div></div>
+      <button class="btn btn-navy btn-full" id="lbtn" onclick="doLogin()">Sign In</button>
+      <p style="text-align:center;margin-top:10px;font-size:13px;"><a style="color:var(--teal);cursor:pointer;font-weight:700;" onclick="swOv('ov-login','ov-forgot')">Forgot password?</a></p>
+      <p style="text-align:center;margin-top:6px;font-size:13px;color:var(--muted);">No account? <a style="color:var(--navy);cursor:pointer;font-weight:700;" onclick="swOv('ov-login','ov-register')">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ov-register">
+  <div class="modal">
+    <button class="mc" onclick="closeOv('ov-register')">×</button>
+    <div class="mh"><h2>Create Account</h2><p>Join Central Nurses as a staff member</p></div>
+    <div class="mb">
+      <div class="fi"><label>Full Name</label><input type="text" id="r-nm" placeholder="Jane Doe"/></div>
+      <div class="fi"><label>Email Address</label><input type="email" id="r-em" placeholder="you@email.com"/></div>
+      <div class="fi"><label>Password</label><div class="pw-w"><input type="password" id="r-pw" placeholder="Min 6 characters"/><button class="pw-t" onclick="togglePw('r-pw',this)">show</button></div></div>
+      <div class="fg2">
+        <div class="fi"><label>Date of Birth</label><input type="date" id="r-dob"/></div>
+        <div class="fi"><label>Phone (optional)</label><input type="text" id="r-ph" placeholder="(316) 555-0000"/></div>
+      </div>
+      <div class="fi"><label>Position</label><select id="r-pos"><option value="">Select position...</option><option value="RN">RN — Registered Nurse</option><option value="LPN">LPN — Licensed Practical Nurse</option><option value="CNA">CNA — Certified Nursing Assistant</option><option value="CMA">CMA — Certified Medical Assistant</option><option value="Staff">Other / Staff</option></select></div>
+      <button class="btn btn-navy btn-full" id="rbtn" onclick="doRegister()">Create Account</button>
+      <p style="text-align:center;margin-top:13px;font-size:13px;color:var(--muted);">Already registered? <a style="color:var(--navy);cursor:pointer;font-weight:700;" onclick="swOv('ov-register','ov-login')">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ov-forgot">
+  <div class="modal">
+    <button class="mc" onclick="closeOv('ov-forgot')">×</button>
+    <div class="mh"><h2>Reset Password</h2><p>Enter your email to receive a reset link</p></div>
+    <div class="mb">
+      <div class="fi"><label>Your Email Address</label><input type="email" id="fp-em" placeholder="you@email.com"/></div>
+      <button class="btn btn-navy btn-full" id="fp-btn" onclick="doForgotPassword()">Send Reset Email</button>
+      <p style="text-align:center;margin-top:13px;font-size:13px;color:var(--muted);">Remembered it? <a style="color:var(--navy);cursor:pointer;font-weight:700;" onclick="swOv('ov-forgot','ov-login')">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- EMPLOYEE DETAIL MODAL -->
+<div class="ov" id="ov-empdetail"><div class="modal modal-xl"><button class="mc" onclick="closeOv('ov-empdetail')">×</button><div class="mh"><h2 id="ed-title">Employee Details</h2><p id="ed-sub"></p></div><div class="mb" id="ed-body"></div><div style="padding:0 28px 22px;display:flex;gap:8px;flex-wrap:wrap;" id="ed-actions"></div></div></div>
+
+<!-- ADD STAFF MODAL -->
+<div class="ov" id="ov-addstaff">
+  <div class="modal modal-wide">
+    <button class="mc" onclick="closeOv('ov-addstaff')">×</button>
+    <div class="mh"><h2>Add Staff Member</h2><p>Create a new employee profile</p></div>
+    <div class="mb">
+      <div class="fg2">
+        <div class="fi"><label>Full Name</label><input type="text" id="as-nm" placeholder="Jane Doe"/></div>
+        <div class="fi"><label>Email</label><input type="email" id="as-em" placeholder="jane@email.com"/></div>
+        <div class="fi"><label>Phone</label><input type="text" id="as-ph" placeholder="(316) 555-0000"/></div>
+        <div class="fi"><label>Date of Birth</label><input type="date" id="as-dob"/></div>
+        <div class="fi"><label>Position</label><select id="as-pos"><option value="RN">RN</option><option value="LPN">LPN</option><option value="CNA">CNA</option><option value="CMA">CMA</option><option value="Staff">Staff</option></select></div>
+        <div class="fi"><label>Rate ($/hr)</label><input type="number" id="as-rate" value="25" min="1" step="0.5"/></div>
+        <div class="fi"><label>Hire Date</label><input type="date" id="as-hiredate"/></div>
+        <div class="fi"><label>Facility</label><input type="text" id="as-facility" placeholder="e.g. Wesley Medical Center"/></div>
+        <div class="fi"><label>Temp Password</label><input type="password" id="as-pw" placeholder="Temporary password"/></div>
+        <div class="fi"><label>Status</label><select id="as-status"><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></div>
+      </div>
+      <div class="fi"><label>License Expiry</label><input type="date" id="as-lic"/></div>
+      <div class="fg3">
+        <div class="fi"><label>BLS/CPR Expiry</label><input type="date" id="as-bls"/></div>
+        <div class="fi"><label>TB Test/CXR</label><input type="date" id="as-tb"/></div>
+        <div class="fi"><label>Drug Screen</label><input type="date" id="as-drug"/></div>
+      </div>
+      <div class="fi"><label>Notes</label><textarea id="as-notes" rows="3" placeholder="Any notes..."></textarea></div>
+      <button class="btn btn-navy btn-full" onclick="addStaff()">Add Employee</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT STAFF MODAL -->
+<div class="ov" id="ov-editstaff">
+  <div class="modal modal-wide">
+    <button class="mc" onclick="closeOv('ov-editstaff')">×</button>
+    <div class="mh"><h2>Edit Employee</h2><p id="edit-sub"></p></div>
+    <div class="mb" id="edit-body"></div>
+  </div>
+</div>
+
+<!-- DOC REVIEW MODAL -->
+<div class="ov" id="ov-doc-review">
+  <div class="modal modal-wide">
+    <button class="mc" onclick="closeOv('ov-doc-review')">×</button>
+    <div class="mh"><h2>Review Document</h2><p id="dr-sub"></p></div>
+    <div class="mb">
+      <div id="dr-preview"></div>
+      <div id="dr-info" style="background:var(--cream);border-radius:9px;padding:12px;margin-bottom:13px;font-size:13px;border:1px solid var(--border);color:var(--muted);"></div>
+      <div class="fi"><label>Decision</label><select id="dr-status"><option value="Approved">✅ Approve</option><option value="Rejected">❌ Reject</option><option value="Waived">🔓 Waive</option></select></div>
+      <div class="fi"><label>Notes (optional)</label><textarea id="dr-notes" rows="3" placeholder="Notes for the employee..."></textarea></div>
+      <button class="btn btn-navy btn-full" onclick="submitDocReview()">Submit Review</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash">
+  <div class="topbar">
+    <div class="tb-logo">
+      <img src="logo.png" alt="Central Nurses LLC" style="height:34px;width:auto;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div style="display:none;align-items:center;gap:8px;">
+        <svg width="28" height="28" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="9" fill="#0b1e3d"/><path d="M21 8v26M8 21h26" stroke="#c9a84c" stroke-width="4" stroke-linecap="round"/></svg>
+        <span class="tb-logo-text">Central Nurses LLC</span>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="u-chip"><div class="u-av" id="u-av"></div><div><div class="u-name" id="u-nm"></div><div class="u-id" id="u-id"></div></div><div class="u-role" id="u-role"></div></div>
+      <button class="tb-signout" onclick="doSignOut()">Sign Out</button>
+    </div>
+  </div>
+  <div class="d-layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main" id="main"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ═══════════════════════════════════════════════════════
+// SUPABASE CONFIG — Replace with your project credentials
+// ═══════════════════════════════════════════════════════
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const ADMIN_EMAIL = 'kipkoechbethwel721@gmail.com';
+// Your GitHub raw logo URL — update after uploading logo.png to GitHub
+const LOGO_URL = 'logo.png';
+
+let _sb=null,ME=null,_ci=null,_clocked=false,_curInv=null,
+    _staff=[],_detEmp=null,_reviewDocId=null,_reviewDocUrl=null,
+    _selFile=null,_bulkRes=[];
+
+function getSB(){if(!_sb){if(SUPABASE_URL==='YOUR_SUPABASE_URL')return null;_sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}return _sb;}
+function checkConfig(){return SUPABASE_URL!=='YOUR_SUPABASE_URL';}
+
+// ── UTILITIES ──────────────────────────────────────────
+function toast(msg,type='info'){const w=document.getElementById('toasts');const d=document.createElement('div');d.className='toast '+type;d.textContent=msg;w.appendChild(d);setTimeout(()=>{d.style.opacity='0';d.style.transition='all .3s';setTimeout(()=>d.remove(),300);},3500);}
+function openOv(id){document.getElementById(id).classList.add('open');}
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+function swOv(a,b){closeOv(a);openOv(b);}
+function togglePw(id,btn){const i=document.getElementById(id);const s=i.type==='password';i.type=s?'text':'password';btn.textContent=s?'hide':'show';}
+function today(){return new Date().toISOString().split('T')[0];}
+function weekStart(){const n=new Date(),d=n.getDay(),m=new Date(n);m.setDate(n.getDate()-(d===0?6:d-1));return m.toISOString().split('T')[0];}
+function ini(name){return(name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+function fmtDate(v){if(!v||v==='')return'—';const s=v.toString().trim();if(s.includes('T'))return s.split('T')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const p=s.split('-');return p[1]+'/'+p[2]+'/'+p[0];}return s;}
+function ccls(v){if(!v||v==='')return'cna-c';try{const d=new Date(v.includes('/')?v.replace(/(\d+)\/(\d+)\/(\d+)/,'$3-$1-$2'):v);if(isNaN(d))return'cna-c';const days=Math.round((d-new Date())/86400000);if(days<0)return'cbad';if(days<=30)return'cwarn';return'cok';}catch(e){return'cna-c';}}
+function fmtTime(ts){if(!ts||ts==='—')return'—';try{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}catch(e){return ts;}}
+function sendContact(){const n=document.getElementById('cn').value.trim(),e=document.getElementById('ce').value.trim(),m=document.getElementById('cm').value.trim();if(!n||!e||!m){toast('Fill all fields','err');return;}window.location.href='mailto:Info@Centralnurses.com?subject='+encodeURIComponent(document.getElementById('cs').value+' from '+n)+'&body='+encodeURIComponent('From: '+n+'\nEmail: '+e+'\n\n'+m);}
+
+// ── AUTH ──────────────────────────────────────────────
+async function doLogin(){
+  if(!checkConfig()){toast('⚙️ Please configure Supabase credentials first','err');return;}
+  const em=document.getElementById('l-em').value.trim(),pw=document.getElementById('l-pw').value;
+  if(!em||!pw){toast('Enter email and password','err');return;}
+  const btn=document.getElementById('lbtn');btn.innerHTML='<span class="spin"></span>';btn.disabled=true;
+  try{
+    const sb=getSB();
+    const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+    if(error){toast(error.message||'Login failed','err');btn.innerHTML='Sign In';btn.disabled=false;return;}
+    const{data:profile}=await sb.from('staff_profiles').select('*').eq('auth_uid',data.user.id).single();
+    closeOv('ov-login');bootDash(buildEmpFromProfile(data.user,profile));
+  }catch(e){toast('Connection error','err');btn.innerHTML='Sign In';btn.disabled=false;}
+}
+
+async function doRegister(){
+  if(!checkConfig()){toast('⚙️ Please configure Supabase credentials first','err');return;}
+  const nm=document.getElementById('r-nm').value.trim(),em=document.getElementById('r-em').value.trim(),
+        pw=document.getElementById('r-pw').value,ph=document.getElementById('r-ph').value.trim(),
+        pos=document.getElementById('r-pos').value||'Staff',dob=document.getElementById('r-dob').value;
+  if(!nm||!em||!pw){toast('Name, email and password required','err');return;}
+  if(pw.length<6){toast('Password must be at least 6 characters','err');return;}
+  const btn=document.getElementById('rbtn');btn.innerHTML='<span class="spin"></span>';btn.disabled=true;
+  try{
+    const sb=getSB();
+    const isAdmin=em.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+    const{data,error}=await sb.auth.signUp({email:em,password:pw});
+    if(error){toast(error.message,'err');btn.innerHTML='Create Account';btn.disabled=false;return;}
+    const disc=pos.toUpperCase();
+    const pre=disc==='RN'?'RNCL':disc==='LPN'?'LPCL':disc==='CNA'?'CACL':disc==='CMA'?'CMCL':'STCL';
+    const{count}=await sb.from('staff_profiles').select('*',{count:'exact',head:true}).ilike('employee_id',pre+'%');
+    const empId=pre+String((count||0)+1).padStart(4,'0');
+    const{error:pe}=await sb.from('staff_profiles').insert({
+      auth_uid:data.user.id,employee_id:empId,full_name:nm,email:em,phone:ph,
+      position:pos,dob:dob||null,status:isAdmin?'active':'pending',
+      role:isAdmin?'admin':'employee',rate:25
+    });
+    if(pe){toast(pe.message,'err');btn.innerHTML='Create Account';btn.disabled=false;return;}
+    const emp={id:empId,name:nm,email:em,phone:ph,position:pos,dob,status:isAdmin?'active':'pending',role:isAdmin?'admin':'employee',rate:25,auth_uid:data.user.id};
+    toast(isAdmin?'Welcome back, Admin!':'✅ Application submitted! Awaiting admin approval.','ok');
+    closeOv('ov-register');bootDash(emp);
+  }catch(e){toast('Error: '+e.message,'err');btn.innerHTML='Create Account';btn.disabled=false;}
+}
+
+async function doForgotPassword(){
+  if(!checkConfig()){toast('Please configure Supabase first','err');return;}
+  const em=document.getElementById('fp-em').value.trim();
+  if(!em){toast('Enter your email','err');return;}
+  const btn=document.getElementById('fp-btn');btn.innerHTML='<span class="spin"></span>';btn.disabled=true;
+  const{error}=await getSB().auth.resetPasswordForEmail(em,{redirectTo:window.location.href});
+  btn.innerHTML='Send Reset Email';btn.disabled=false;
+  if(error){toast(error.message,'err');return;}
+  toast('Password reset email sent! Check your inbox.','ok');closeOv('ov-forgot');
+}
+
+function buildEmpFromProfile(user,profile){
+  const isAdmin=(user.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();
+  return{id:profile?.employee_id||'UNKNOWN',name:profile?.full_name||user.email,email:user.email,
+    phone:profile?.phone||'',position:profile?.position||'Staff',dob:profile?.dob||'',
+    hire_date:profile?.hire_date||'',status:profile?.status||'pending',
+    role:isAdmin?'admin':(profile?.role||'employee'),rate:parseFloat(profile?.rate)||25,
+    auth_uid:user.id,facility:profile?.facility||''};
+}
+
+async function doSignOut(){
+  if(!confirm('Are you sure you want to sign out?'))return;
+  ME=null;if(_ci)clearInterval(_ci);
+  if(checkConfig())await getSB().auth.signOut();
+  document.getElementById('dash').style.display='none';
+  document.getElementById('site').style.display='block';
+  toast('Signed out successfully');
+}
+
+// ── BOOT DASHBOARD ────────────────────────────────────
+function bootDash(emp){
+  ME=emp;
+  document.getElementById('u-av').textContent=ini(emp.name);
+  document.getElementById('u-nm').textContent=emp.name;
+  document.getElementById('u-id').textContent=emp.id;
+  const rt=document.getElementById('u-role');
+  rt.textContent=emp.role==='admin'?'Admin':'Staff';
+  rt.className='u-role '+(emp.role==='admin'?'r-admin':'r-emp');
+  document.getElementById('site').style.display='none';
+  document.getElementById('dash').style.display='flex';
+  emp.role==='admin'?buildAdmin():buildEmp();
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN DASHBOARD
+// ═══════════════════════════════════════════════════════
+function buildAdmin(){
+  document.getElementById('sidebar').innerHTML=`
+    <div class="sb-sec">Overview</div>
+    <div class="sbi" id="si-overview" onclick="aPg('overview')"><span class="sbi-ic">◎</span><span>Dashboard</span></div>
+    <div class="sb-sec">By Specialty</div>
+    <div class="sbi" id="si-rn" onclick="aPg('rn')"><span class="sbi-disc" style="background:var(--rn2)"></span><span>RN Staff</span></div>
+    <div class="sbi" id="si-lpn" onclick="aPg('lpn')"><span class="sbi-disc" style="background:var(--lpn2)"></span><span>LPN Staff</span></div>
+    <div class="sbi" id="si-cna" onclick="aPg('cna')"><span class="sbi-disc" style="background:var(--cna2)"></span><span>CNA Staff</span></div>
+    <div class="sbi" id="si-cma" onclick="aPg('cma')"><span class="sbi-disc" style="background:var(--cma2)"></span><span>CMA Staff</span></div>
+    <div class="sb-sec">Management</div>
+    <div class="sbi" id="si-timesheets" onclick="aPg('timesheets')"><span class="sbi-ic">⏱</span><span>Timesheets</span></div>
+    <div class="sbi" id="si-invoices" onclick="aPg('invoices')"><span class="sbi-ic">▣</span><span>Invoices</span></div>
+    <div class="sbi" id="si-documents" onclick="aPg('documents')"><span class="sbi-ic">◻</span><span>Documents</span></div>
+    <div class="sbi" id="si-reminders" onclick="aPg('reminders')"><span class="sbi-ic">🔔</span><span>Reminders</span></div>
+    <div class="sbi" id="si-celebrations" onclick="aPg('celebrations')"><span class="sbi-ic">🎉</span><span>Birthdays & Anniv.</span></div>`;
+  const pgs=['overview','rn','lpn','cna','cma','timesheets','invoices','documents','reminders','celebrations'];
+  document.getElementById('main').innerHTML=pgs.map(p=>`<div class="pg" id="pg-${p}"></div>`).join('');
+  aPg('overview');
+}
+
+function aPg(id){
+  document.querySelectorAll('.sbi').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
+  document.getElementById('si-'+id)?.classList.add('active');
+  document.getElementById('pg-'+id)?.classList.add('on');
+  ({overview:pgOverview,rn:()=>pgDisc('RN'),lpn:()=>pgDisc('LPN'),cna:()=>pgDisc('CNA'),cma:()=>pgDisc('CMA'),
+    timesheets:pgTimesheets,invoices:pgInvoices,documents:pgDocuments,
+    reminders:pgReminders,celebrations:pgCelebrations})[id]?.();
+}
+
+function renderConfigBanner(){return`<div class="config-banner"><div><h4>⚙️ Supabase Not Configured</h4><p>Open index.html and set <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> at the top of the script.</p></div></div>`;}
+
+async function pgOverview(){
+  const el=document.getElementById('pg-overview');
+  el.innerHTML=`<div class="pg-title">Dashboard</div><div class="pg-sub">Welcome back, ${ME.name}</div>`;
+  if(!checkConfig()){el.innerHTML+=renderConfigBanner();return;}
+  el.innerHTML+='<div class="empty"><span class="spin spin-d"></span></div>';
+  try{
+    const sb=getSB();
+    const{data:all}=await sb.from('staff_profiles').select('*').order('full_name');
+    _staff=all||[];
+    const active=_staff.filter(s=>s.status==='active').length;
+    const byD={RN:0,LPN:0,CNA:0,CMA:0};
+    _staff.forEach(s=>{const d=(s.position||'').toUpperCase().split('/')[0].trim().split(' ')[0];if(byD[d]!==undefined)byD[d]++;});
+    const pending=_staff.filter(s=>s.status==='pending');
+
+    // Upcoming birthdays & anniversaries
+    const today=new Date();
+    const todayMMDD=String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+    const birthdays=_staff.filter(s=>{if(!s.dob)return false;const p=s.dob.toString().split('T')[0].split('-');return p[1]+'-'+p[2]===todayMMDD;});
+    const anniversaries=_staff.filter(s=>{if(!s.hire_date)return false;const p=s.hire_date.toString().split('T')[0].split('-');return p[1]+'-'+p[2]===todayMMDD&&s.hire_date.split('T')[0]!==today.toISOString().split('T')[0];});
+
+    el.innerHTML=`
+      <div class="pg-title">Dashboard</div>
+      <div class="pg-sub">Welcome back, ${ME.name} · ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div>
+      ${pending.length?`<div class="new-app-banner"><div><h4>🆕 ${pending.length} New Application${pending.length!==1?'s':''} — Review Required</h4><p>${pending.map(p=>p.full_name).join(', ')} just registered. Click <strong>View</strong> to see their profile.</p></div><button class="btn btn-gold btn-sm" onclick="filterStaffStatus('pending')">View All Pending</button></div>`:''}
+      ${birthdays.length?`<div style="background:linear-gradient(135deg,#fef9c3,#fef08a);border:2px solid #fbbf24;border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;"><div><h4 style="font-size:14px;font-weight:700;color:#92400e;">🎂 Birthday Today: ${birthdays.map(b=>b.full_name).join(', ')}</h4><p style="font-size:12px;color:#78350f;">Send them a happy birthday message!</p></div><button class="btn btn-sm" style="background:#f59e0b;color:#fff;border:none;" onclick="emailBirthdayOne('${birthdays[0].email||''}','${birthdays[0].full_name}',${new Date().getFullYear()-parseInt((birthdays[0].dob||'2000').split('T')[0].split('-')[0])})">🎉 Send Birthday Email</button></div>`:''}
+      ${anniversaries.length?`<div style="background:linear-gradient(135deg,#e0f9fd,#cffafe);border:2px solid var(--teal2);border-radius:12px;padding:14px 18px;margin-bottom:12px;"><h4 style="font-size:14px;font-weight:700;color:var(--teal);">🎊 Work Anniversary Today: ${anniversaries.map(a=>a.full_name).join(', ')}</h4></div>`:''}
+      <div class="krow">
+        <div class="kpi" style="border-top:3px solid var(--navy);"><div class="kpi-label">Total Staff</div><div class="kpi-val">${_staff.length}</div><div class="kpi-sub">${active} active · ${_staff.length-active} inactive</div></div>
+        <div class="kpi" style="border-top:3px solid var(--rn2);"><div class="kpi-label">RNs</div><div class="kpi-val">${byD.RN}</div></div>
+        <div class="kpi" style="border-top:3px solid var(--lpn2);"><div class="kpi-label">LPNs</div><div class="kpi-val">${byD.LPN}</div></div>
+        <div class="kpi" style="border-top:3px solid var(--cna2);"><div class="kpi-label">CNAs</div><div class="kpi-val">${byD.CNA}</div></div>
+        <div class="kpi" style="border-top:3px solid var(--cma2);"><div class="kpi-label">CMAs</div><div class="kpi-val">${byD.CMA}</div></div>
+      </div>
+      <div class="gc" style="margin-bottom:16px;">
+        <div class="gc-head"><h3>⚡ Quick Actions</h3></div>
+        <div style="padding:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-navy btn-sm" onclick="openOv('ov-addstaff')">➕ Add Staff</button>
+          <button class="btn btn-teal btn-sm" onclick="aPg('documents')">📋 Review Documents</button>
+          <button class="btn btn-gold btn-sm" onclick="aPg('invoices')">🧾 Generate Invoices</button>
+          <button class="btn btn-light btn-sm" onclick="aPg('reminders')">🔔 Credential Reminders</button>
+          <button class="btn btn-purple btn-sm" onclick="aPg('celebrations')">🎉 Birthdays & Anniversaries</button>
+        </div>
+      </div>
+      <div class="gc">
+        <div class="gc-head"><h3>👥 All Staff — Including New Applicants</h3>
+          <div class="gap">
+            <div class="sw"><input placeholder="Search name, ID..." oninput="filterStaffTbl(this.value)" style="width:210px;"/></div>
+            <select id="status-filter" onchange="filterStaffStatus(this.value)" style="padding:7px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:12.5px;outline:none;background:#fff;">
+              <option value="">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">⏳ Pending Approval</option>
+            </select>
+          </div>
+        </div>
+        <div class="tbl-wrap" id="ov-tbl"></div>
+      </div>`;
+    renderStaffTable(_staff,'ov-tbl');
+  }catch(e){el.innerHTML+=`<div class="empty"><p>Error: ${e.message}</p></div>`;}
+}
+
+function filterStaffTbl(q){
+  const st=document.getElementById('status-filter')?.value||'';
+  let f=q?_staff.filter(s=>(s.full_name+s.employee_id+(s.position||'')).toLowerCase().includes(q.toLowerCase())):_staff;
+  if(st)f=f.filter(s=>(s.status||'')===st);
+  renderStaffTable(f,'ov-tbl');
+}
+function filterStaffStatus(st){
+  const filt=document.getElementById('status-filter');if(filt)filt.value=st;
+  let f=_staff;if(st)f=f.filter(s=>s.status===st);
+  renderStaffTable(f,'ov-tbl');
+}
+
+function renderStaffTable(staff,elId){
+  const el=document.getElementById(elId);if(!el)return;
+  if(!staff.length){el.innerHTML='<div class="empty"><p>No staff found.</p></div>';return;}
+  el.innerHTML=`<table><thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Email</th><th>Phone</th><th>Rate/hr</th><th>Hire Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  ${staff.map(s=>{
+    const d=(s.position||'').toUpperCase().split('/')[0].trim().split(' ')[0];
+    const bc=d==='RN'?'b-rn':d==='LPN'?'b-lpn':d==='CNA'?'b-cna':d==='CMA'?'b-cma':'b-admin';
+    const st=(s.status||'active').toLowerCase();
+    const isPending=st==='pending';
+    return`<tr style="${isPending?'background:#fffbeb;':''};${st==='inactive'?'opacity:.75;':''}">
+      <td><span class="badge ${bc}">${s.employee_id||'—'}</span></td>
+      <td><strong>${s.full_name||'—'}</strong>${isPending?'<span style="margin-left:6px;font-size:10px;background:#f59e0b;color:#fff;padding:1px 6px;border-radius:4px;font-weight:700;">NEW</span>':''}</td>
+      <td><span class="badge ${bc}">${s.position||'—'}</span></td>
+      <td style="font-size:12px;color:var(--muted);">${s.email||'—'}</td>
+      <td style="font-size:12px;color:var(--muted);">${s.phone||'—'}</td>
+      <td style="font-weight:700;">${s.rate?'$'+s.rate+'/hr':'—'}</td>
+      <td style="font-size:12px;">${fmtDate(s.hire_date)||'—'}</td>
+      <td>${isPending?'<span class="badge b-pending">⏳ Pending</span>':`<span class="badge ${st==='active'?'b-active':'b-inactive'}">${st}</span>`}</td>
+      <td><div class="gap">
+        <button class="btn btn-teal btn-sm" onclick="viewEmp('${s.employee_id}')">View</button>
+        <button class="btn btn-light btn-sm" onclick="editEmpModal('${s.employee_id}')">Edit</button>
+        ${isPending?`<button class="btn btn-success btn-sm" onclick="approveStaff('${s.employee_id}','${s.full_name}')">✓ Approve</button>
+        <button class="btn btn-danger btn-sm" onclick="rejectStaff('${s.employee_id}','${s.full_name}')">✗ Reject</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+async function pgDisc(disc){
+  const id=disc.toLowerCase();const el=document.getElementById('pg-'+id);
+  const names={RN:'Registered Nurses',LPN:'Licensed Practical Nurses',CNA:'Certified Nursing Assistants',CMA:'Certified Medical Assistants'};
+  el.innerHTML=`<div class="pg-title">${disc} Staff</div><div class="pg-sub">${names[disc]}</div><div class="empty"><span class="spin spin-d"></span></div>`;
+  if(!checkConfig()){el.innerHTML+=renderConfigBanner();return;}
+  const{data}=await getSB().from('staff_profiles').select('*').ilike('position',disc+'%').order('full_name');
+  const staff=data||[];
+  el.innerHTML=`<div class="pg-title">${disc} Staff</div><div class="pg-sub">${names[disc]} · ${staff.length} employees</div>
+    <div class="gc"><div class="gc-head"><h3>${disc} — ${names[disc]}</h3>
+      <div class="sw"><input placeholder="Search..." oninput="filterDiscInline('${disc}',this.value)" style="width:200px;"/></div>
+    </div>
+    <div class="tbl-wrap" id="${id}-tbl"></div></div>`;
+  window['_disc_'+id]=staff;
+  renderDiscTable(staff,id+'-tbl',disc);
+}
+function filterDiscInline(disc,q){const id=disc.toLowerCase();let f=window['_disc_'+id]||[];if(q)f=f.filter(s=>(s.full_name+s.employee_id).toLowerCase().includes(q.toLowerCase()));renderDiscTable(f,id+'-tbl',disc);}
+function renderDiscTable(staff,elId,disc){
+  const el=document.getElementById(elId);if(!el)return;
+  if(!staff.length){el.innerHTML='<div class="empty"><p>No staff.</p></div>';return;}
+  const id=disc.toLowerCase();
+  el.innerHTML=`<table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Hire Date</th><th>License Expiry</th><th>BLS/CPR</th><th>TB Test</th><th>Drug Screen</th><th>Rate</th><th>Actions</th></tr></thead><tbody>
+  ${staff.map(s=>`<tr>
+    <td><span class="badge b-${id}">${s.employee_id}</span></td>
+    <td><strong>${s.full_name}</strong></td>
+    <td><span class="badge ${(s.status||'').toLowerCase()==='active'?'b-active':'b-inactive'}">${s.status||'inactive'}</span></td>
+    <td style="font-size:11.5px;">${fmtDate(s.hire_date)||'—'}</td>
+    <td class="${ccls(s.license_expiry)}">${fmtDate(s.license_expiry)||'—'}</td>
+    <td class="${ccls(s.bls_expiry)}">${fmtDate(s.bls_expiry)||'—'}</td>
+    <td class="${ccls(s.tb_test_date)}">${fmtDate(s.tb_test_date)||'—'}</td>
+    <td class="${ccls(s.drug_screen_date)}">${fmtDate(s.drug_screen_date)||'—'}</td>
+    <td style="font-weight:700;">${s.rate?'$'+s.rate+'/hr':'—'}</td>
+    <td><div class="gap">
+      <button class="btn btn-teal btn-sm" onclick="viewEmp('${s.employee_id}')">View</button>
+      <button class="btn btn-light btn-sm" onclick="editEmpModal('${s.employee_id}')">Edit</button>
+    </div></td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+// ── VIEW EMPLOYEE (full detail + doc viewer) ────────────
+async function viewEmp(empId){
+  document.getElementById('ed-title').textContent='Loading...';
+  document.getElementById('ed-body').innerHTML='<div class="empty"><span class="spin spin-d"></span></div>';
+  document.getElementById('ed-actions').innerHTML='';
+  openOv('ov-empdetail');
+  try{
+    const sb=getSB();
+    const{data:e}=await sb.from('staff_profiles').select('*').eq('employee_id',empId).single();
+    if(!e){document.getElementById('ed-body').innerHTML='<div class="empty"><p>Employee not found.</p></div>';return;}
+    _detEmp=e;
+    document.getElementById('ed-title').textContent=e.full_name;
+    document.getElementById('ed-sub').textContent=empId+' · '+(e.position||'Staff')+' · '+(e.status||'');
+    document.getElementById('ed-actions').innerHTML=`
+      <button class="btn btn-light" onclick="editEmpModal('${empId}')">✏️ Edit</button>
+      <button class="btn ${(e.status||'').toLowerCase()==='active'?'btn-danger':'btn-success'}" onclick="toggleEmpStatus('${empId}','${e.status||'active'}')">
+        ${(e.status||'active').toLowerCase()==='active'?'Mark Inactive':'Mark Active'}
+      </button>
+      <button class="btn btn-light" onclick="closeOv('ov-empdetail')">Close</button>`;
+
+    const{data:docs}=await sb.from('documents').select('*').eq('employee_id',empId).order('uploaded_at',{ascending:false});
+
+    let html=`<div class="emp-hero">
+      <div class="emp-av">${ini(e.full_name)}</div>
+      <div>
+        <div class="emp-av-name">${e.full_name}</div>
+        <div class="emp-av-meta">${empId} · ${e.position||'Staff'}</div>
+        ${e.email?`<div class="emp-av-meta">✉ ${e.email}</div>`:''}
+        ${e.phone?`<div class="emp-av-meta">📞 ${e.phone}</div>`:''}
+        ${e.facility?`<div class="emp-av-meta">🏥 ${e.facility}</div>`:''}
+        ${e.rate?`<div class="emp-av-meta">💰 $${e.rate}/hr</div>`:''}
+      </div></div>`;
+
+    html+=`<div class="detail-sec"><div class="detail-sec-title">Basic Information</div><div class="detail-grid">
+      <div class="di"><label>Employee ID</label><span>${e.employee_id||'—'}</span></div>
+      <div class="di"><label>Position</label><span>${e.position||'—'}</span></div>
+      <div class="di"><label>Status</label><span>${e.status||'—'}</span></div>
+      <div class="di"><label>Date of Birth</label><span>${fmtDate(e.dob)||'—'}</span></div>
+      <div class="di"><label>Hire Date</label><span>${fmtDate(e.hire_date)||'—'}</span></div>
+      <div class="di"><label>Facility</label><span>${e.facility||'—'}</span></div>
+      <div class="di"><label>Rate/hr</label><span>${e.rate?'$'+e.rate:''||'—'}</span></div>
+    </div></div>`;
+
+    html+=`<div class="detail-sec"><div class="detail-sec-title">Credentials & Compliance</div><div class="detail-grid">
+      <div class="di"><label>License Expiry</label><span class="${ccls(e.license_expiry)}">${fmtDate(e.license_expiry)||'—'}</span></div>
+      <div class="di"><label>BLS/CPR</label><span class="${ccls(e.bls_expiry)}">${fmtDate(e.bls_expiry)||'—'}</span></div>
+      <div class="di"><label>TB Test/CXR</label><span class="${ccls(e.tb_test_date)}">${fmtDate(e.tb_test_date)||'—'}</span></div>
+      <div class="di"><label>Drug Screen</label><span class="${ccls(e.drug_screen_date)}">${fmtDate(e.drug_screen_date)||'—'}</span></div>
+      <div class="di"><label>Background Check</label><span class="${ccls(e.background_check_date)}">${fmtDate(e.background_check_date)||'—'}</span></div>
+      <div class="di"><label>OIG</label><span class="${ccls(e.oig_date)}">${fmtDate(e.oig_date)||'—'}</span></div>
+      <div class="di"><label>ACLS</label><span class="${ccls(e.acls_expiry)}">${fmtDate(e.acls_expiry)||'—'}</span></div>
+      <div class="di"><label>PALS</label><span class="${ccls(e.pals_expiry)}">${fmtDate(e.pals_expiry)||'—'}</span></div>
+      <div class="di"><label>Core Mandatory</label><span class="${ccls(e.core_mandatory_date)}">${fmtDate(e.core_mandatory_date)||'—'}</span></div>
+      <div class="di"><label>Covid Requirement</label><span>${e.covid_requirement||'—'}</span></div>
+      <div class="di"><label>Handbook Signed</label><span>${e.handbook_signed||'—'}</span></div>
+    </div></div>`;
+
+    if(e.notes)html+=`<div class="detail-sec"><div class="detail-sec-title">Notes</div><div class="detail-grid"><div class="di full"><label>Notes</label><span style="white-space:pre-wrap;font-size:12px;">${e.notes}</span></div></div></div>`;
+
+    // Full document viewer section
+    if(docs&&docs.length){
+      html+=`<div class="detail-sec"><div class="detail-sec-title">📂 Uploaded Documents (${docs.length}) — Click any to view</div>`;
+      html+=`<div style="display:grid;gap:10px;">`;
+      docs.forEach(d=>{
+        const ext=(d.file_url||d.file_name||'').split('.').pop().toLowerCase();
+        const isPdf=ext==='pdf';const isImg=['jpg','jpeg','png','webp','gif'].includes(ext);
+        html+=`<div style="background:#f8f7f4;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;" onclick="toggleDocView('dv-${d.id}')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="font-size:22px;">${isPdf?'📄':isImg?'🖼️':'📎'}</div>
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:var(--navy);">${d.doc_type}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${d.file_name||''} · ${d.uploaded_at?new Date(d.uploaded_at).toLocaleDateString():''}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge ${d.status==='Approved'?'b-approved':d.status==='Rejected'?'b-rejected':'b-pending'}">${d.status||'Pending'}</span>
+              ${d.file_url?`<a href="${d.file_url}" target="_blank" class="btn btn-teal btn-sm" style="text-decoration:none;" onclick="event.stopPropagation()">⬇ Download</a>`:''}
+              <span style="font-size:12px;color:var(--muted);">▼ View</span>
+            </div>
+          </div>
+          <div id="dv-${d.id}" style="display:none;border-top:1px solid var(--border);">
+            ${d.file_url?(isPdf?
+              `<iframe src="${d.file_url}" style="width:100%;height:520px;border:none;display:block;"></iframe>`:
+              isImg?`<img src="${d.file_url}" alt="${d.doc_type}" style="width:100%;max-height:520px;object-fit:contain;display:block;background:#0f172a;"/>`:
+              `<div style="padding:20px;text-align:center;"><a href="${d.file_url}" target="_blank" class="btn btn-navy">⬇ Download File</a></div>`
+            ):'<div style="padding:20px;text-align:center;color:var(--muted);">No file uploaded</div>'}
+            ${d.status==='Pending'&&ME.role==='admin'?`<div style="padding:12px 16px;background:#f8f7f4;border-top:1px solid var(--border);display:flex;gap:8px;">
+              <button class="btn btn-success btn-sm" onclick="quickApproveDoc('${d.id}','Approved','${empId}')">✅ Approve</button>
+              <button class="btn btn-danger btn-sm" onclick="quickApproveDoc('${d.id}','Rejected','${empId}')">❌ Reject</button>
+            </div>`:''}
+          </div>
+        </div>`;
+      });
+      html+=`</div></div>`;
+    } else {
+      html+=`<div class="detail-sec"><div class="detail-sec-title">📂 Documents</div><div class="empty" style="padding:22px;"><p>No documents uploaded yet.</p></div></div>`;
+    }
+
+    document.getElementById('ed-body').innerHTML=html;
+  }catch(e){document.getElementById('ed-body').innerHTML='<div class="empty"><p>Error: '+e.message+'</p></div>';}
+}
+
+function toggleDocView(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+
+async function quickApproveDoc(docId,status,empId){
+  const{error}=await getSB().from('documents').update({status,reviewed_by:ME.name,review_date:today()}).eq('id',docId);
+  if(error){toast(error.message,'err');return;}
+  toast('Document '+status,'ok');viewEmp(empId);
+}
+
+async function toggleEmpStatus(empId,curStatus){
+  const newSt=(curStatus||'active').toLowerCase()==='active'?'inactive':'active';
+  const{error}=await getSB().from('staff_profiles').update({status:newSt}).eq('employee_id',empId);
+  if(error){toast(error.message,'err');return;}
+  toast('Status updated to '+newSt,'ok');closeOv('ov-empdetail');pgOverview();
+}
+
+async function approveStaff(id,name){
+  if(!confirm('Approve '+name+'?'))return;
+  const{error}=await getSB().from('staff_profiles').update({status:'active'}).eq('employee_id',id);
+  if(error){toast(error.message,'err');return;}
+  toast(name+' approved! They can now log in.','ok');pgOverview();
+}
+async function rejectStaff(id,name){
+  if(!confirm('Reject '+name+"'s application?"))return;
+  const{error}=await getSB().from('staff_profiles').update({status:'inactive'}).eq('employee_id',id);
+  if(error){toast(error.message,'err');return;}
+  toast(name+' rejected.','info');pgOverview();
+}
+
+async function editEmpModal(empId){
+  document.getElementById('edit-sub').textContent=empId;
+  document.getElementById('edit-body').innerHTML='<div class="empty"><span class="spin spin-d"></span></div>';
+  openOv('ov-editstaff');
+  const{data:e}=await getSB().from('staff_profiles').select('*').eq('employee_id',empId).single();
+  if(!e){document.getElementById('edit-body').innerHTML='<div class="empty"><p>Not found</p></div>';return;}
+  document.getElementById('edit-body').innerHTML=`
+    <div class="fg2">
+      <div class="fi"><label>Full Name</label><input type="text" id="ef-nm" value="${e.full_name||''}"/></div>
+      <div class="fi"><label>Email</label><input type="email" id="ef-em" value="${e.email||''}" readonly style="opacity:.6;"/></div>
+      <div class="fi"><label>Phone</label><input type="text" id="ef-ph" value="${e.phone||''}"/></div>
+      <div class="fi"><label>Date of Birth</label><input type="date" id="ef-dob" value="${e.dob||''}"/></div>
+      <div class="fi"><label>Position</label><select id="ef-pos"><option ${e.position==='RN'?'selected':''}>RN</option><option ${e.position==='LPN'?'selected':''}>LPN</option><option ${e.position==='CNA'?'selected':''}>CNA</option><option ${e.position==='CMA'?'selected':''}>CMA</option><option ${e.position==='Staff'?'selected':''}>Staff</option></select></div>
+      <div class="fi"><label>Rate ($/hr)</label><input type="number" id="ef-rate" value="${e.rate||25}" min="1" step="0.5"/></div>
+      <div class="fi"><label>Hire Date</label><input type="date" id="ef-hd" value="${e.hire_date||''}"/></div>
+      <div class="fi"><label>Facility</label><input type="text" id="ef-fac" value="${e.facility||''}"/></div>
+      <div class="fi"><label>Status</label><select id="ef-st"><option ${e.status==='active'?'selected':''} value="active">Active</option><option ${e.status==='inactive'?'selected':''} value="inactive">Inactive</option><option ${e.status==='pending'?'selected':''} value="pending">Pending</option></select></div>
+    </div>
+    <div class="fg3">
+      <div class="fi"><label>License Expiry</label><input type="date" id="ef-lic" value="${e.license_expiry||''}"/></div>
+      <div class="fi"><label>BLS/CPR</label><input type="date" id="ef-bls" value="${e.bls_expiry||''}"/></div>
+      <div class="fi"><label>ACLS</label><input type="date" id="ef-acls" value="${e.acls_expiry||''}"/></div>
+      <div class="fi"><label>PALS</label><input type="date" id="ef-pals" value="${e.pals_expiry||''}"/></div>
+      <div class="fi"><label>TB Test/CXR</label><input type="date" id="ef-tb" value="${e.tb_test_date||''}"/></div>
+      <div class="fi"><label>Drug Screen</label><input type="date" id="ef-drug" value="${e.drug_screen_date||''}"/></div>
+      <div class="fi"><label>Background Check</label><input type="date" id="ef-bg" value="${e.background_check_date||''}"/></div>
+      <div class="fi"><label>OIG</label><input type="date" id="ef-oig" value="${e.oig_date||''}"/></div>
+      <div class="fi"><label>Core Mandatory</label><input type="date" id="ef-cm" value="${e.core_mandatory_date||''}"/></div>
+    </div>
+    <div class="fg2">
+      <div class="fi"><label>Covid Requirement</label><input type="text" id="ef-covid" value="${e.covid_requirement||''}"/></div>
+      <div class="fi"><label>Handbook Signed</label><input type="text" id="ef-hba" value="${e.handbook_signed||''}"/></div>
+    </div>
+    <div class="fi"><label>Notes</label><textarea id="ef-notes" rows="3">${e.notes||''}</textarea></div>
+    <button class="btn btn-navy btn-full" onclick="saveEmpEdit('${empId}')">Save Changes</button>`;
+}
+
+async function saveEmpEdit(empId){
+  const updates={
+    full_name:document.getElementById('ef-nm').value.trim(),
+    phone:document.getElementById('ef-ph').value.trim(),
+    dob:document.getElementById('ef-dob').value||null,
+    position:document.getElementById('ef-pos').value,
+    rate:parseFloat(document.getElementById('ef-rate').value)||25,
+    hire_date:document.getElementById('ef-hd').value||null,
+    facility:document.getElementById('ef-fac').value.trim(),
+    status:document.getElementById('ef-st').value,
+    license_expiry:document.getElementById('ef-lic').value||null,
+    bls_expiry:document.getElementById('ef-bls').value||null,
+    acls_expiry:document.getElementById('ef-acls').value||null,
+    pals_expiry:document.getElementById('ef-pals').value||null,
+    tb_test_date:document.getElementById('ef-tb').value||null,
+    drug_screen_date:document.getElementById('ef-drug').value||null,
+    background_check_date:document.getElementById('ef-bg').value||null,
+    oig_date:document.getElementById('ef-oig').value||null,
+    core_mandatory_date:document.getElementById('ef-cm').value||null,
+    covid_requirement:document.getElementById('ef-covid').value.trim(),
+    handbook_signed:document.getElementById('ef-hba').value.trim(),
+    notes:document.getElementById('ef-notes').value.trim()
+  };
+  const{error}=await getSB().from('staff_profiles').update(updates).eq('employee_id',empId);
+  if(error){toast(error.message,'err');return;}
+  toast('Employee updated!','ok');closeOv('ov-editstaff');pgOverview();
+}
+
+async function addStaff(){
+  const nm=document.getElementById('as-nm').value.trim();
+  if(!nm){toast('Name required','err');return;}
+  const sb=getSB();const pos=document.getElementById('as-pos').value;
+  const disc=pos.toUpperCase();const pre=disc==='RN'?'RNCL':disc==='LPN'?'LPCL':disc==='CNA'?'CACL':disc==='CMA'?'CMCL':'STCL';
+  const{count}=await sb.from('staff_profiles').select('*',{count:'exact',head:true}).ilike('employee_id',pre+'%');
+  const empId=pre+String((count||0)+1).padStart(4,'0');
+  const insertData={
+    employee_id:empId,full_name:nm,email:document.getElementById('as-em').value.trim(),
+    phone:document.getElementById('as-ph').value.trim(),
+    dob:document.getElementById('as-dob').value||null,position:pos,
+    rate:parseFloat(document.getElementById('as-rate').value)||25,
+    hire_date:document.getElementById('as-hiredate').value||null,
+    facility:document.getElementById('as-facility').value.trim(),
+    status:document.getElementById('as-status').value,
+    role:'employee',
+    license_expiry:document.getElementById('as-lic').value||null,
+    bls_expiry:document.getElementById('as-bls').value||null,
+    tb_test_date:document.getElementById('as-tb').value||null,
+    drug_screen_date:document.getElementById('as-drug').value||null,
+    notes:document.getElementById('as-notes').value.trim()
+  };
+  const{error}=await sb.from('staff_profiles').insert(insertData);
+  if(error){toast(error.message,'err');return;}
+  toast(nm+' added! ID: '+empId,'ok');closeOv('ov-addstaff');pgOverview();
+}
+
+// ── TIMESHEETS ────────────────────────────────────────
+async function pgTimesheets(){
+  const el=document.getElementById('pg-timesheets');
+  el.innerHTML=`<div class="pg-title">Timesheets</div><div class="pg-sub">View clock records by employee and date range</div>
+    <div class="fcard"><h3>Filter Records</h3><div class="fgrid">
+      <div class="fi"><label>Employee</label><select id="ts-e"><option value="">— Loading employees —</option></select></div>
+      <div class="fi"><label>From Date</label><input type="date" id="ts-f" value="${weekStart()}"/></div>
+      <div class="fi"><label>To Date</label><input type="date" id="ts-t" value="${today()}"/></div>
+    </div><button class="btn btn-navy" style="margin-top:11px;" onclick="loadTimesheets()">Load Records</button></div>
+    <div id="ts-r"></div>`;
+  if(!checkConfig())return;
+  const{data}=await getSB().from('staff_profiles').select('employee_id,full_name,rate').order('full_name');
+  const sel=document.getElementById('ts-e');
+  sel.innerHTML='<option value="">— Select employee —</option>'+(data||[]).map(s=>`<option value="${s.employee_id}" data-rate="${s.rate||25}">${s.full_name} (${s.employee_id})</option>`).join('');
+}
+async function loadTimesheets(){
+  const sel=document.getElementById('ts-e');if(!sel.value){toast('Select an employee','err');return;}
+  const from=document.getElementById('ts-f').value,to=document.getElementById('ts-t').value;
+  const opt=sel.options[sel.selectedIndex];const nm=opt.text.split(' (')[0];const rate=parseFloat(opt.dataset.rate)||25;
+  const el=document.getElementById('ts-r');el.innerHTML='<div class="empty"><span class="spin spin-d"></span></div>';
+  const{data}=await getSB().from('clock_records').select('*').eq('employee_id',sel.value).gte('date',from).lte('date',to).order('date');
+  const sessions=data||[];const totalH=sessions.reduce((a,s)=>a+(parseFloat(s.hours_worked)||0),0);
+  el.innerHTML=`<div class="gc" style="margin-top:14px;"><div class="gc-head"><h3>${nm} · ${from} → ${to}</h3><span style="font-weight:700;color:var(--green);">${totalH.toFixed(2)} hrs · $${(totalH*rate).toFixed(2)}</span></div>
+  ${sessions.length?`<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Clock In</th><th>Clock Out</th><th>Hours</th><th>Earnings</th></tr></thead><tbody>
+  ${sessions.map(s=>`<tr><td style="font-weight:600;">${s.date}</td><td>${fmtTime(s.clock_in)}</td><td>${fmtTime(s.clock_out)}</td><td><strong>${parseFloat(s.hours_worked||0).toFixed(2)} hrs</strong></td><td style="color:var(--g2);font-weight:700;">$${(parseFloat(s.hours_worked||0)*rate).toFixed(2)}</td></tr>`).join('')}
+  </tbody></table></div>`:'<div class="empty"><p>No records.</p></div>'}</div>`;
+}
+
+// ── INVOICES ─────────────────────────────────────────
+async function pgInvoices(){
+  const el=document.getElementById('pg-invoices');
+  el.innerHTML=`<div class="pg-title">Invoice Generator</div><div class="pg-sub">Generate pay invoices for all staff with one click</div>
+    <div class="fcard"><h3>🧾 Generate Invoices</h3>
+      <div class="fgrid">
+        <div class="fi"><label>Employee (leave blank = ALL active staff)</label><select id="inv-e"><option value="">⭐ ALL Active Staff (Bulk)</option></select></div>
+        <div class="fi"><label>From Date</label><input type="date" id="inv-f" value="${weekStart()}"/></div>
+        <div class="fi"><label>To Date</label><input type="date" id="inv-t" value="${today()}"/></div>
+      </div>
+      <div class="gap" style="margin-top:14px;">
+        <button class="btn btn-gold btn-lg" onclick="genInvoices()">🧾 Generate Invoices</button>
+        <button class="btn btn-navy" onclick="printAllInvoices()">🖨️ Print / PDF All</button>
+        <button class="btn btn-success" onclick="saveAllInvoices()">💾 Save All to Records</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;">Tip: Leave employee blank to auto-generate invoices for every active staff member who has clocked time in the selected period.</p>
+    </div>
+    <div id="inv-area"></div>
+    <div class="gc" style="margin-top:16px;"><div class="gc-head"><h3>📁 Saved Invoices</h3></div><div id="saved-rows"><div class="empty" style="padding:22px;"><span class="spin spin-d"></span></div></div></div>`;
+  if(!checkConfig()){el.innerHTML+=renderConfigBanner();return;}
+  const{data}=await getSB().from('staff_profiles').select('employee_id,full_name,rate,position').eq('status','active').order('full_name');
+  const sel=document.getElementById('inv-e');
+  sel.innerHTML='<option value="">⭐ ALL Active Staff (Bulk)</option>'+(data||[]).map(s=>`<option value="${s.employee_id}" data-name="${s.full_name}" data-pos="${s.position||'Staff'}" data-rate="${s.rate||25}">${s.full_name} (${s.employee_id})</option>`).join('');
+  await loadSavedInvoices();
+}
+
+async function genInvoices(){
+  const sel=document.getElementById('inv-e');
+  const from=document.getElementById('inv-f').value,to=document.getElementById('inv-t').value;
+  if(!from||!to){toast('Select a date range','err');return;}
+  const area=document.getElementById('inv-area');
+  area.innerHTML='<div style="text-align:center;padding:32px;"><span class="spin spin-d"></span><p style="margin-top:10px;color:var(--muted);font-size:13px;">Generating invoices...</p></div>';
+  _bulkRes=[];
+
+  if(sel.value){
+    const opt=sel.options[sel.selectedIndex];
+    await buildInvUI(area,sel.value,opt.dataset.name,opt.dataset.pos||'Staff',parseFloat(opt.dataset.rate)||25,from,to);
+  } else {
+    const{data:active}=await getSB().from('staff_profiles').select('employee_id,full_name,position,rate').eq('status','active');
+    if(!active?.length){area.innerHTML='<div class="empty"><p>No active staff found.</p></div>';return;}
+    area.innerHTML='<div id="bulk-inv-container"></div>';
+    const container=document.getElementById('bulk-inv-container');
+    let count=0;
+    for(const s of active){
+      const{data:records}=await getSB().from('clock_records').select('*').eq('employee_id',s.employee_id).gte('date',from).lte('date',to).not('clock_out','is',null);
+      const totalH=(records||[]).reduce((a,r)=>a+(parseFloat(r.hours_worked)||0),0);
+      if(totalH>0){
+        const rate=parseFloat(s.rate)||25;
+        _bulkRes.push({empId:s.employee_id,name:s.full_name,pos:s.position,rate,totalH,records:records||[],from,to});
+        const div=document.createElement('div');
+        div.innerHTML=`<div style="margin-bottom:20px;">${renderInvoiceDoc(s.employee_id,s.full_name,s.position,rate,totalH,records||[],from,to)}</div>`;
+        container.appendChild(div);
+        count++;
+      }
+    }
+    if(!count)area.innerHTML='<div class="empty"><p>No staff clocked in during this period.</p></div>';
+    else{toast('✅ Generated '+count+' invoices!','ok');}
+  }
+}
+
+async function buildInvUI(area,empId,name,pos,rate,from,to){
+  const{data:records}=await getSB().from('clock_records').select('*').eq('employee_id',empId).gte('date',from).lte('date',to).not('clock_out','is',null);
+  const totalH=(records||[]).reduce((a,r)=>a+(parseFloat(r.hours_worked)||0),0);
+  const invNum='CNL-'+Date.now().toString().slice(-7);
+  _curInv={empId,name,invNum,from,to,totalHours:totalH,totalAmount:totalH*rate,rate,position:pos};
+  area.innerHTML=`<div class="inv-wrap">
+    <div class="inv-toolbar">
+      <span style="font-size:12.5px;font-weight:700;color:var(--navy);">${name} · ${totalH.toFixed(2)} hrs · $${(totalH*rate).toFixed(2)}</span>
+      <div class="gap">
+        <button class="iab iab-clear" onclick="document.getElementById('inv-area').innerHTML='';_curInv=null;">Clear</button>
+        <button class="iab iab-save" onclick="saveInv()">💾 Save</button>
+        <button class="iab iab-print" onclick="printInv()">🖨️ Print</button>
+      </div>
+    </div>
+    <div id="inv-doc">${renderInvoiceDoc(empId,name,pos,rate,totalH,records||[],from,to)}</div>
+  </div>`;
+}
+
+function logoHtmlForInvoice(){
+  // Use logo.png — the same file users place in the folder
+  return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <img src="logo.png" alt="Central Nurses LLC" style="height:52px;width:auto;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div style="display:none;align-items:center;gap:10px;">
+      <div style="width:44px;height:44px;background:#0b1e3d;border-radius:9px;display:flex;align-items:center;justify-content:center;">
+        <svg width="22" height="22" viewBox="0 0 42 42" fill="none"><path d="M21 8v26M8 21h26" stroke="#c9a84c" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0b1e3d;">Central Nurses LLC</div>
+    </div>
+  </div>`;
+}
+
+function renderInvoiceDoc(empId,name,pos,rate,totalH,records,from,to){
+  const issued=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const invNum='CNL-'+Date.now().toString().slice(-7);
+  const f=new Date(from+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const t=new Date(to+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  return`<div style="padding:44px 50px;background:#fff;color:#0b1e3d;font-family:'DM Sans',sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:2.5px solid #0b1e3d;">
+      <div>
+        ${logoHtmlForInvoice()}
+        <div style="color:#64748b;font-size:11px;line-height:1.65;">629 S Longfellow Street, Wichita, KS 67207<br/>Info@Centralnurses.com · +1(316) 806-5951</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:700;color:#0b1e3d;letter-spacing:-2px;text-align:right;line-height:1;">INVOICE</div>
+        <div style="text-align:right;font-size:12px;color:#64748b;margin-top:7px;">Invoice # <strong style="color:#0b1e3d;">${invNum}</strong><br/>Issued: <strong style="color:#0b1e3d;">${issued}</strong></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+      <div style="padding:13px 16px;border-right:1px solid #e2e8f0;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;margin-bottom:5px;">Employee</div><div style="font-size:15px;font-weight:700;color:#0b1e3d;">${name}</div><div style="font-size:11px;color:#64748b;">${pos}</div><div style="display:inline-block;background:#f0fdf4;color:#16a34a;font-size:10px;font-weight:700;padding:2px 7px;border-radius:50px;margin-top:3px;">${empId}</div></div>
+      <div style="padding:13px 16px;border-right:1px solid #e2e8f0;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;margin-bottom:5px;">Issued By</div><div style="font-size:15px;font-weight:700;color:#0b1e3d;">Central Nurses LLC</div><div style="font-size:11px;color:#64748b;">629 S Longfellow Street<br/>Wichita, KS 67207</div></div>
+      <div style="padding:13px 16px;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;margin-bottom:5px;">Pay Period</div><div style="font-size:14px;font-weight:700;color:#0b1e3d;">${f} – ${t}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+      <div style="padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;background:#fafaf8;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px;">Total Hours</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0b1e3d;">${totalH.toFixed(2)}</div></div>
+      <div style="padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;background:#fafaf8;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px;">Rate / Hour</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0b1e3d;">$${rate}</div></div>
+      <div style="padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;background:#fafaf8;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:4px;">Sessions</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0b1e3d;">${records.length}</div></div>
+      <div style="padding:12px 14px;text-align:center;background:#0b1e3d;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;">Total Due</div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#e8c96a;">$${(totalH*rate).toFixed(2)}</div></div>
+    </div>
+    ${records.length?`<table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:12px;">
+      <thead><tr style="background:#f8f7f4;">
+        <th style="padding:8px 12px;text-align:left;color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e2e8f0;">Date</th>
+        <th style="padding:8px 12px;text-align:left;color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e2e8f0;">Clock In</th>
+        <th style="padding:8px 12px;text-align:left;color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e2e8f0;">Clock Out</th>
+        <th style="padding:8px 12px;text-align:right;color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e2e8f0;">Hours</th>
+        <th style="padding:8px 12px;text-align:right;color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e2e8f0;">Earnings</th>
+      </tr></thead>
+      <tbody>${records.map(r=>`<tr><td style="padding:7px 12px;border-bottom:1px solid #f3f4f6;">${r.date}</td><td style="padding:7px 12px;border-bottom:1px solid #f3f4f6;">${fmtTime(r.clock_in)}</td><td style="padding:7px 12px;border-bottom:1px solid #f3f4f6;">${fmtTime(r.clock_out)}</td><td style="padding:7px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-weight:600;">${parseFloat(r.hours_worked||0).toFixed(2)}</td><td style="padding:7px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-weight:700;color:#16a34a;">$${(parseFloat(r.hours_worked||0)*rate).toFixed(2)}</td></tr>`).join('')}</tbody>
+    </table>`:''}
+    <div style="display:flex;justify-content:flex-end;margin-bottom:22px;">
+      <div style="width:260px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #e2e8f0;font-size:13px;"><span style="color:#64748b;">Total Hours</span><span style="font-weight:700;">${totalH.toFixed(2)} hrs</span></div>
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #e2e8f0;font-size:13px;"><span style="color:#64748b;">Rate/hr</span><span style="font-weight:700;">$${rate.toFixed(2)}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b1e3d;"><span style="color:rgba(255,255,255,.45);font-size:11.5px;">TOTAL AMOUNT DUE</span><span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#e8c96a;">$${(totalH*rate).toFixed(2)}</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;padding-top:18px;border-top:1px solid #e2e8f0;">
+      <div><div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;margin-bottom:5px;">Employee Signature</div><div style="height:1px;background:#0b1e3d;margin:22px 0 4px;"></div><div style="font-size:11.5px;color:#64748b;">${name} / Date</div></div>
+      <div><div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;margin-bottom:5px;">Authorized By</div><div style="height:1px;background:#0b1e3d;margin:22px 0 4px;"></div><div style="font-size:11.5px;color:#64748b;">Central Nurses LLC · Management</div></div>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.6;padding:10px 13px;background:#f8f7f3;border-radius:7px;border:1px solid #e2e8f0;margin-top:16px;">Generated from verified clock records · Central Nurses LLC · 629 S Longfellow Street, Wichita, KS 67207 · Info@Centralnurses.com · +1(316) 806-5951</div>
+  </div>`;
+}
+
+async function saveInv(){if(!_curInv){toast('Generate an invoice first','err');return;}const c=_curInv;const{error}=await getSB().from('invoices').insert({invoice_number:c.invNum,employee_id:c.empId,employee_name:c.name,position:c.position||'',period_from:c.from,period_to:c.to,total_hours:c.totalHours,rate:c.rate,total_amount:c.totalAmount,generated_by:ME.id});if(error){toast(error.message,'err');return;}toast('Invoice saved!','ok');_curInv=null;await loadSavedInvoices();}
+async function saveAllInvoices(){if(!_bulkRes?.length){toast('Generate invoices first — click "Generate Invoices"','err');return;}let saved=0;for(const r of _bulkRes){const num='CNL-'+Date.now().toString().slice(-7)+'-'+saved;const{error}=await getSB().from('invoices').insert({invoice_number:num,employee_id:r.empId,employee_name:r.name,position:r.pos||'',period_from:r.from,period_to:r.to,total_hours:r.totalH,rate:r.rate,total_amount:r.totalH*r.rate,generated_by:ME.id});if(!error)saved++;}toast(saved+' invoices saved!','ok');await loadSavedInvoices();}
+async function printAllInvoices(){const area=document.getElementById('inv-area');if(!area?.innerHTML.trim()||area.innerHTML.includes('spin')){toast('Please generate invoices first','err');return;}const w=window.open('','_blank','width=900,height=700');w.document.write(`<!DOCTYPE html><html><head><title>Invoices — Central Nurses LLC</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet"/><style>body{font-family:'DM Sans',sans-serif;padding:20px;background:#fff;}@media print{.inv-toolbar{display:none!important;}}</style></head><body>${area.innerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),1000);}
+function printInv(){const doc=document.getElementById('inv-doc');if(!doc){toast('Generate first','err');return;}const w=window.open('','_blank','width=900,height=700');w.document.write(`<!DOCTYPE html><html><head><title>Invoice — Central Nurses LLC</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet"/><style>body{font-family:'DM Sans',sans-serif;padding:20px;background:#fff;}</style></head><body>${doc.innerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),1000);}
+async function loadSavedInvoices(){const el=document.getElementById('saved-rows');if(!el)return;const{data:invs}=await getSB().from('invoices').select('*').order('created_at',{ascending:false});if(!invs?.length){el.innerHTML='<div class="empty" style="padding:22px;"><p>No saved invoices yet.</p></div>';return;}el.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>Invoice #</th><th>Employee</th><th>Period</th><th>Hours</th><th>Total</th><th>Saved</th></tr></thead><tbody>${invs.map(i=>`<tr><td><strong>${i.invoice_number}</strong></td><td>${i.employee_name}</td><td style="font-size:12px;">${i.period_from} – ${i.period_to}</td><td>${parseFloat(i.total_hours||0).toFixed(2)} hrs</td><td style="font-weight:700;color:var(--g2);">$${parseFloat(i.total_amount||0).toFixed(2)}</td><td style="font-size:11px;color:var(--muted);">${i.created_at?new Date(i.created_at).toLocaleDateString():''}</td></tr>`).join('')}</tbody></table></div>`;}
+
+// ── DOCUMENTS (ADMIN) ──────────────────────────────────
+async function pgDocuments(){
+  const el=document.getElementById('pg-documents');
+  el.innerHTML=`<div class="pg-title">Document Review</div><div class="pg-sub">Review, view, and approve employee document submissions</div>
+    <div class="gap" style="margin-bottom:14px;">
+      <button class="btn btn-sm btn-navy" onclick="loadAllDocs('')">All</button>
+      <button class="btn btn-sm btn-light" onclick="loadAllDocs('Pending')">⏳ Pending</button>
+      <button class="btn btn-sm btn-success" onclick="loadAllDocs('Approved')">✅ Approved</button>
+      <button class="btn btn-sm btn-danger" onclick="loadAllDocs('Rejected')">❌ Rejected</button>
+    </div>
+    <div id="doc-list"><div class="empty"><span class="spin spin-d"></span></div></div>`;
+  await loadAllDocs('');
+}
+async function loadAllDocs(status){
+  const el=document.getElementById('doc-list');el.innerHTML='<div class="empty"><span class="spin spin-d"></span></div>';
+  const q=getSB().from('documents').select('*').order('uploaded_at',{ascending:false});
+  if(status)q.eq('status',status);
+  const{data:docs}=await q;
+  if(!docs?.length){el.innerHTML='<div class="empty"><p>No documents found.</p></div>';return;}
+  el.innerHTML=`<div class="gc"><div style="display:grid;gap:10px;padding:14px;">
+  ${docs.map(d=>{
+    const ext=(d.file_url||d.file_name||'').split('.').pop().toLowerCase();
+    const isPdf=ext==='pdf';const isImg=['jpg','jpeg','png','webp'].includes(ext);
+    return`<div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+      <div style="padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;" onclick="toggleDocView('adv-${d.id}')">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:24px;">${isPdf?'📄':isImg?'🖼️':'📎'}</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--navy);">${d.doc_type}</div>
+            <div style="font-size:12px;color:var(--muted);"><strong>${d.employee_name}</strong> (${d.employee_id}) · ${d.uploaded_at?new Date(d.uploaded_at).toLocaleDateString():''}</div>
+            ${d.notes&&d.notes!=='—'?`<div style="font-size:11px;color:var(--orange);">Note: ${d.notes}</div>`:''}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span class="badge ${d.status==='Approved'?'b-approved':d.status==='Rejected'?'b-rejected':'b-pending'}">${d.status||'Pending'}</span>
+          ${d.file_url?`<a href="${d.file_url}" target="_blank" class="btn btn-teal btn-sm" style="text-decoration:none;" onclick="event.stopPropagation()">⬇ Download</a>`:''}
+          <span style="font-size:12px;color:var(--muted);">▼ View</span>
+        </div>
+      </div>
+      <div id="adv-${d.id}" style="display:none;border-top:1px solid var(--border);">
+        ${d.file_url?(isPdf?
+          `<iframe src="${d.file_url}" style="width:100%;height:540px;border:none;display:block;"></iframe>`:
+          isImg?`<img src="${d.file_url}" alt="${d.doc_type}" style="width:100%;max-height:540px;object-fit:contain;display:block;background:#0f172a;"/>`:
+          `<div style="padding:22px;text-align:center;"><a href="${d.file_url}" target="_blank" class="btn btn-navy">⬇ Download File</a></div>`
+        ):'<div style="padding:22px;text-align:center;color:var(--muted);">No file uploaded</div>'}
+        ${d.status==='Pending'?`<div style="padding:12px 16px;background:#f8f7f4;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-success btn-sm" onclick="submitQuickDocReview('${d.id}','Approved')">✅ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="submitQuickDocReview('${d.id}','Rejected')">❌ Reject</button>
+          <button class="btn btn-purple btn-sm" onclick="submitQuickDocReview('${d.id}','Waived')">🔓 Waive</button>
+          <input type="text" id="note-${d.id}" placeholder="Add note (optional)" style="padding:5px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;outline:none;width:200px;"/>
+        </div>`:`<div style="padding:10px 16px;background:#f8f7f4;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">Reviewed by ${d.reviewed_by||'—'} on ${d.review_date||'—'}</div>`}
+      </div>
+    </div>`;
+  }).join('')}
+  </div></div>`;
+}
+
+async function submitQuickDocReview(docId,status){
+  const noteEl=document.getElementById('note-'+docId);
+  const notes=noteEl?noteEl.value:'';
+  const{error}=await getSB().from('documents').update({status,notes:notes||'—',reviewed_by:ME.name,review_date:today()}).eq('id',docId);
+  if(error){toast(error.message,'err');return;}
+  toast('Document '+status,'ok');loadAllDocs('');
+}
+
+// ── REMINDERS ─────────────────────────────────────────
+async function pgReminders(){
+  const el=document.getElementById('pg-reminders');
+  el.innerHTML=`<div class="pg-title">Automated Reminders</div><div class="pg-sub">Scan credentials and send emails to staff with expiring documents</div>
+    <div class="fcard"><h3>🔍 Credential Expiry Scan</h3>
+      <div class="fg2">
+        <div class="fi"><label>Warn within (days)</label><input type="number" id="rem-days" value="60" min="1" max="365"/></div>
+        <div class="fi"><label>Filter by Position</label><select id="rem-disc"><option value="">All</option><option>RN</option><option>LPN</option><option>CNA</option><option>CMA</option></select></div>
+      </div>
+      <button class="btn btn-navy" onclick="scanCredentials()">🔍 Scan Now</button>
+    </div>
+    <div id="rem-results"></div>`;
+}
+
+const CRED_FIELDS=[{key:'license_expiry',label:'License Expiry'},{key:'bls_expiry',label:'BLS/CPR'},{key:'acls_expiry',label:'ACLS'},{key:'pals_expiry',label:'PALS'},{key:'tb_test_date',label:'TB Test/CXR'},{key:'drug_screen_date',label:'Drug Screen'},{key:'background_check_date',label:'Background Check'},{key:'oig_date',label:'OIG'},{key:'core_mandatory_date',label:'Annual Core Mandatory'}];
+
+async function scanCredentials(){
+  const el=document.getElementById('rem-results');el.innerHTML='<div class="empty"><span class="spin spin-d"></span></div>';
+  const days=parseInt(document.getElementById('rem-days').value)||60;
+  const disc=document.getElementById('rem-disc').value;
+  let q=getSB().from('staff_profiles').select('*').eq('status','active');
+  if(disc)q=q.ilike('position',disc+'%');
+  const{data:staff}=await q;
+  const todayD=new Date();todayD.setHours(0,0,0,0);
+  const alerts=[];
+  (staff||[]).forEach(s=>{
+    const issues=[];
+    CRED_FIELDS.forEach(f=>{
+      const v=s[f.key];if(!v)return;
+      const d=new Date(v);if(isNaN(d))return;d.setHours(0,0,0,0);
+      const diff=Math.round((d-todayD)/86400000);
+      if(diff<0)issues.push({field:f.label,days:diff,status:'expired'});
+      else if(diff<=days)issues.push({field:f.label,days:diff,status:diff<=7?'critical':diff<=30?'warn':'notice'});
+    });
+    if(issues.length)alerts.push({...s,issues});
+  });
+  if(!alerts.length){el.innerHTML='<div class="empty"><p>✅ All credentials are current within '+days+' days!</p></div>';return;}
+
+  // Build reminder email body for all
+  const buildEmailBody=(emp)=>{
+    const items=emp.issues.map(i=>`• ${i.field}: ${i.status==='expired'?'EXPIRED '+Math.abs(i.days)+'d ago':i.days+'d remaining'}`).join('\n');
+    return encodeURIComponent(`Dear ${emp.full_name},\n\nThis is a credential renewal reminder from Central Nurses LLC.\n\nThe following credentials require your attention:\n\n${items}\n\nPlease log in to the staff portal at your earliest convenience to upload updated documents.\n\nThank you,\nCentral Nurses LLC\nInfo@Centralnurses.com\n+1(316) 806-5951\n629 S Longfellow Street, Wichita, KS 67207`);
+  };
+
+  el.innerHTML=`<div class="krow" style="margin-bottom:14px;">
+    <div class="kpi" style="border-top:3px solid var(--red);"><div class="kpi-label">Expired</div><div class="kpi-val">${alerts.filter(a=>a.issues.some(i=>i.status==='expired')).length}</div></div>
+    <div class="kpi" style="border-top:3px solid var(--orange);"><div class="kpi-label">Critical (7d)</div><div class="kpi-val">${alerts.filter(a=>a.issues.some(i=>i.status==='critical')).length}</div></div>
+    <div class="kpi" style="border-top:3px solid var(--gold);"><div class="kpi-label">Warning (30d)</div><div class="kpi-val">${alerts.filter(a=>a.issues.some(i=>i.status==='warn')).length}</div></div>
+    <div class="kpi" style="border-top:3px solid var(--teal);"><div class="kpi-label">Total Alerts</div><div class="kpi-val">${alerts.length}</div></div>
+  </div>
+  <div class="gc"><div class="gc-head"><h3>Staff Needing Attention (${alerts.length})</h3>
+    <button class="btn btn-navy btn-sm" onclick="emailAllReminders(${JSON.stringify(alerts.map(a=>({name:a.full_name,email:a.email||'',issues:a.issues}))).replace(/"/g,'&quot;')})">📧 Email All</button>
+  </div>
+  <div style="display:grid;gap:10px;padding:14px;">
+  ${alerts.map(a=>`<div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    <div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">${a.full_name} <span class="badge b-${(a.position||'').toLowerCase().substring(0,3)}">${a.position||''}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        ${a.issues.map(i=>`<span style="padding:3px 9px;border-radius:50px;font-size:10.5px;font-weight:700;background:${i.status==='expired'?'#fef2f2':i.status==='critical'?'#fef2f2':i.status==='warn'?'#fff7ed':'#eff6ff'};color:${i.status==='expired'||i.status==='critical'?'#dc2626':i.status==='warn'?'#ea580c':'#1e3a8a'};">${i.field} ${i.status==='expired'?'(exp '+Math.abs(i.days)+'d ago)':'('+i.days+'d)'}</span>`).join('')}
+      </div>
+    </div>
+    <div class="gap">
+      ${a.email?`<a href="mailto:${a.email}?subject=${encodeURIComponent('Credential Renewal Reminder — Central Nurses LLC')}&body=${buildEmailBody(a)}" class="btn btn-teal btn-sm">📧 Email</a>`:'<span style="font-size:11.5px;color:var(--muted);">No email</span>'}
+    </div>
+  </div>`).join('')}
+  </div></div>`;
+}
+
+function emailAllReminders(alerts){
+  if(!alerts?.length){toast('No alerts','err');return;}
+  const emails=alerts.filter(a=>a.email).map(a=>a.email).join(',');
+  if(!emails){toast('No email addresses on file','err');return;}
+  const body=encodeURIComponent('Dear Team,\n\nThis is a reminder to update your expiring credentials. Please log in to the Central Nurses staff portal and upload updated documents at your earliest convenience.\n\nThank you,\nCentral Nurses LLC\nInfo@Centralnurses.com\n+1(316) 806-5951');
+  window.open('mailto:'+emails+'?subject=Credential+Renewal+Reminder+%E2%80%94+Central+Nurses+LLC&body='+body);
+  toast('Email client opened for '+alerts.length+' staff','ok');
+}
+
+// ── BIRTHDAYS & ANNIVERSARIES ─────────────────────────
+async function pgCelebrations(){
+  const el=document.getElementById('pg-celebrations');
+  el.innerHTML=`<div class="pg-title">🎉 Birthdays & Anniversaries</div><div class="pg-sub">Send celebration emails to your team</div><div class="empty"><span class="spin spin-d"></span></div>`;
+  if(!checkConfig()){el.innerHTML+=renderConfigBanner();return;}
+  const{data:staff}=await getSB().from('staff_profiles').select('*').eq('status','active').order('full_name');
+  const all=staff||[];
+  const todayD=new Date();
+  const mm=String(todayD.getMonth()+1).padStart(2,'0');
+  const dd=String(todayD.getDate()).padStart(2,'0');
+  const thisMonth=mm;
+
+  // Categorize
+  const todayBdays=all.filter(s=>{if(!s.dob)return false;const p=s.dob.toString().split('T')[0].split('-');return p[1]===mm&&p[2]===dd;});
+  const monthBdays=all.filter(s=>{if(!s.dob)return false;const p=s.dob.toString().split('T')[0].split('-');return p[1]===thisMonth&&!(p[2]===dd);});
+  const upcomingBdays=all.filter(s=>{if(!s.dob)return false;const p=s.dob.toString().split('T')[0].split('-');const sDate=new Date(todayD.getFullYear(),parseInt(p[1])-1,parseInt(p[2]));const diff=Math.round((sDate-todayD)/86400000);return diff>0&&diff<=14;});
+
+  const todayAnniv=all.filter(s=>{if(!s.hire_date)return false;const p=s.hire_date.toString().split('T')[0].split('-');if(p[0]===String(todayD.getFullYear()))return false;return p[1]===mm&&p[2]===dd;});
+  const upcomingAnniv=all.filter(s=>{if(!s.hire_date)return false;const p=s.hire_date.toString().split('T')[0].split('-');if(p[0]===String(todayD.getFullYear()))return false;const sDate=new Date(todayD.getFullYear(),parseInt(p[1])-1,parseInt(p[2]));const diff=Math.round((sDate-todayD)/86400000);return diff>0&&diff<=14;});
+
+  const calcAge=(dob)=>{if(!dob)return'';const d=new Date(dob);const age=todayD.getFullYear()-d.getFullYear();return age+' yrs';};
+  const calcYears=(hire)=>{if(!hire)return'';const d=new Date(hire);const yrs=todayD.getFullYear()-d.getFullYear();return yrs+' yr'+(yrs!==1?'s':'');};
+
+  const birthdayEmailBody=(name,age)=>encodeURIComponent(`Dear ${name},\n\n🎂 Happy Birthday from all of us at Central Nurses LLC!\n\nWishing you a wonderful birthday filled with joy and happiness. We're so grateful to have you as part of our team.\n\nWith warm regards,\nCentral Nurses LLC Team\nInfo@Centralnurses.com\n+1(316) 806-5951`);
+  const anniversaryEmailBody=(name,years)=>encodeURIComponent(`Dear ${name},\n\n🎊 Happy Work Anniversary!\n\nCongratulations on ${years} of dedicated service to Central Nurses LLC. Your commitment and hard work mean everything to us.\n\nThank you for being an incredible part of our team!\n\nWith appreciation,\nCentral Nurses LLC\nInfo@Centralnurses.com\n+1(316) 806-5951`);
+
+  const renderRow=(s,type)=>{
+    const isBday=type==='birthday';
+    const age=isBday?calcAge(s.dob):calcYears(s.hire_date);
+    const emailBody=isBday?birthdayEmailBody(s.full_name,age):anniversaryEmailBody(s.full_name,age);
+    const subj=isBday?'Happy Birthday from Central Nurses LLC!':'Happy Work Anniversary from Central Nurses LLC!';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:38px;height:38px;border-radius:50%;background:${isBday?'linear-gradient(135deg,#fef3c7,#f59e0b)':'linear-gradient(135deg,#e0f9fd,#0891b2)'};display:flex;align-items:center;justify-content:center;font-size:18px;">${isBday?'🎂':'🎊'}</div>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--navy);">${s.full_name}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${s.position||''} · ${age}</div>
+        </div>
+      </div>
+      ${s.email?`<a href="mailto:${s.email}?subject=${encodeURIComponent(subj)}&body=${emailBody}" class="btn btn-sm" style="background:${isBday?'#f59e0b':'var(--teal)'};color:#fff;border:none;text-decoration:none;">${isBday?'🎂 Send Birthday Email':'🎊 Send Anniversary Email'}</a>`:'<span style="font-size:11.5px;color:var(--muted);">No email on file</span>'}
+    </div>`;
+  };
+
+  el.innerHTML=`<div class="pg-title">🎉 Birthdays & Anniversaries</div>
+  <div class="pg-sub">Send personalized celebration emails to your staff. All emails open your email client pre-filled.</div>
+
+  ${todayBdays.length?`<div style="background:linear-gradient(135deg,#fef9c3,#fde68a);border:2px solid #f59e0b;border-radius:14px;padding:16px 20px;margin-bottom:16px;">
+    <h3 style="font-size:15px;font-weight:700;color:#92400e;margin-bottom:12px;">🎂 Today's Birthdays (${todayBdays.length})</h3>
+    ${todayBdays.map(s=>renderRow(s,'birthday')).join('')}
+    ${todayBdays.filter(s=>s.email).length>1?`<div style="padding:10px 0 0;"><a href="mailto:${todayBdays.filter(s=>s.email).map(s=>s.email).join(',')}?subject=${encodeURIComponent('Happy Birthday from Central Nurses LLC!')}&body=${encodeURIComponent('Dear Team,\n\nHappy Birthday to our amazing colleagues today! Wishing you all a wonderful day!\n\nCentral Nurses LLC')}" class="btn btn-sm" style="background:#f59e0b;color:#fff;border:none;text-decoration:none;display:inline-flex;">🎉 Email All Birthday Staff</a></div>`:''}
+  </div>`:''}
+
+  ${todayAnniv.length?`<div style="background:linear-gradient(135deg,#e0f9fd,#cffafe);border:2px solid var(--teal2);border-radius:14px;padding:16px 20px;margin-bottom:16px;">
+    <h3 style="font-size:15px;font-weight:700;color:var(--teal);margin-bottom:12px;">🎊 Today's Work Anniversaries (${todayAnniv.length})</h3>
+    ${todayAnniv.map(s=>renderRow(s,'anniversary')).join('')}
+  </div>`:''}
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="gc">
+      <div class="gc-head"><h3>📅 Upcoming Birthdays (14 days)</h3></div>
+      ${upcomingBdays.length?upcomingBdays.map(s=>renderRow(s,'birthday')).join(''):'<div class="empty" style="padding:22px;"><p>None in the next 14 days.</p></div>'}
+    </div>
+    <div class="gc">
+      <div class="gc-head"><h3>📅 Upcoming Anniversaries (14 days)</h3></div>
+      ${upcomingAnniv.length?upcomingAnniv.map(s=>renderRow(s,'anniversary')).join(''):'<div class="empty" style="padding:22px;"><p>None in the next 14 days.</p></div>'}
+    </div>
+  </div>
+
+  <div class="gc" style="margin-top:16px;">
+    <div class="gc-head"><h3>🗓️ All Staff Birthdays This Month</h3></div>
+    ${monthBdays.length?monthBdays.map(s=>renderRow(s,'birthday')).join(''):'<div class="empty" style="padding:22px;"><p>No other birthdays this month.</p></div>'}
+  </div>
+
+  <div class="gc" style="margin-top:16px;">
+    <div class="gc-head"><h3>📋 All Staff Birthdays (Full List)</h3></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Position</th><th>Birthday</th><th>Age</th><th>Email</th></tr></thead><tbody>
+    ${all.filter(s=>s.dob).sort((a,b)=>{const am=parseInt(a.dob.split('T')[0].split('-')[1]);const bm=parseInt(b.dob.split('T')[0].split('-')[1]);return am-bm;}).map(s=>`<tr><td><strong>${s.full_name}</strong></td><td>${s.position||'—'}</td><td>${fmtDate(s.dob)}</td><td>${calcAge(s.dob)}</td><td style="font-size:12px;">${s.email?`<a href="mailto:${s.email}?subject=${encodeURIComponent('Happy Birthday from Central Nurses LLC!')}&body=${birthdayEmailBody(s.full_name,calcAge(s.dob))}" style="color:var(--teal);">📧 Send Birthday Email</a>`:'—'}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+}
+
+function emailBirthdayOne(email,name,age){
+  if(!email){toast('No email address on file for '+name,'err');return;}
+  const body=encodeURIComponent(`Dear ${name},\n\n🎂 Happy Birthday from Central Nurses LLC!\n\nWishing you a wonderful ${age}th birthday! You are an invaluable member of our team.\n\nWith warm regards,\nCentral Nurses LLC\nInfo@Centralnurses.com`);
+  window.open('mailto:'+email+'?subject=Happy+Birthday+from+Central+Nurses+LLC!&body='+body);
+}
+
+// ═══════════════════════════════════════════════════════
+// EMPLOYEE DASHBOARD
+// ═══════════════════════════════════════════════════════
+function buildEmp(){
+  document.getElementById('sidebar').innerHTML=`
+    <div class="sb-sec">My Portal</div>
+    <div class="sbi" id="si-clock" onclick="ePg('clock')"><span class="sbi-ic">◉</span><span>Clock In/Out</span></div>
+    <div class="sbi" id="si-myhours" onclick="ePg('myhours')"><span class="sbi-ic">◷</span><span>My Hours</span></div>
+    <div class="sbi" id="si-mydocs" onclick="ePg('mydocs')"><span class="sbi-ic">◻</span><span>My Documents</span></div>
+    <div class="sbi" id="si-myprofile" onclick="ePg('myprofile')"><span class="sbi-ic">◎</span><span>My Profile</span></div>`;
+  const pgs=['clock','myhours','mydocs','myprofile'];
+  document.getElementById('main').innerHTML=pgs.map(p=>`<div class="pg" id="pg-${p}"></div>`).join('');
+  ePg('clock');
+}
+function ePg(id){document.querySelectorAll('.sbi').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));document.getElementById('si-'+id)?.classList.add('active');document.getElementById('pg-'+id)?.classList.add('on');({clock:pgClock,myhours:pgMyHours,mydocs:pgMyDocs,myprofile:pgMyProfile})[id]?.();}
+
+async function pgClock(){
+  const el=document.getElementById('pg-clock');
+  el.innerHTML=`<div class="pg-title">Time Clock</div><div class="pg-sub">Clock in when your shift starts. Clock out when you finish.</div>
+    <div class="clock-hero">
+      <div class="clock-hero-dots"></div>
+      <div style="position:relative;z-index:1;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.35);margin-bottom:8px;">${ME.name} · ${ME.position||'Staff'}</div>
+        <div class="clock-time" id="ct"></div>
+        <div class="clock-date" id="cd"></div>
+        <button class="clk-btn clk-in" id="cb" onclick="toggleClock()">Checking...</button>
+        <div class="clock-status" id="cs"></div>
+      </div>
+    </div>
+    <div class="gc"><div class="gc-head"><h3>📅 Today's Sessions</h3><div id="today-summary"></div></div><div id="today-r"></div></div>`;
+  if(_ci)clearInterval(_ci);
+  const tick=()=>{const n=new Date();const h=String(n.getHours()).padStart(2,'0');const m=String(n.getMinutes()).padStart(2,'0');const s=String(n.getSeconds()).padStart(2,'0');const ct=document.getElementById('ct');const cd=document.getElementById('cd');if(ct)ct.textContent=h+':'+m+':'+s;if(cd)cd.textContent=n.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});};
+  tick();_ci=setInterval(tick,1000);
+  if(ME.status?.toLowerCase()==='pending'){const btn=document.getElementById('cb');if(btn){btn.textContent='Awaiting Approval';btn.disabled=true;btn.style.background='rgba(201,168,76,.15)';btn.style.color='#92650a';}}
+  else{await refreshClockStatus();}
+  await loadTodaySessions();
+}
+async function refreshClockStatus(){
+  if(!checkConfig())return;
+  const{data}=await getSB().from('clock_records').select('*').eq('employee_id',ME.id).is('clock_out',null).order('clock_in',{ascending:false}).limit(1);
+  _clocked=data&&data.length>0;
+  const btn=document.getElementById('cb');const st=document.getElementById('cs');if(!btn)return;
+  if(_clocked){btn.textContent='Clock Out';btn.className='clk-btn clk-out';btn.disabled=false;if(st)st.textContent='You are currently clocked in';}
+  else{btn.textContent='Clock In';btn.className='clk-btn clk-in';btn.disabled=false;if(st)st.textContent='You are not currently clocked in';}
+}
+async function toggleClock(){
+  if(ME.status?.toLowerCase()==='pending'){toast('Your application is pending admin approval.','err');return;}
+  const btn=document.getElementById('cb');btn.disabled=true;
+  const sb=getSB();
+  if(!_clocked){
+    btn.innerHTML='<span class="spin"></span>';
+    const{error}=await sb.from('clock_records').insert({employee_id:ME.id,employee_name:ME.name,position:ME.position||'',clock_in:new Date().toISOString(),date:today()});
+    if(error){toast(error.message,'err');btn.disabled=false;btn.innerHTML='Clock In';return;}
+    _clocked=true;toast('Clocked in! Have a great shift ✅','ok');
+  } else {
+    btn.innerHTML='<span class="spin"></span>';
+    const{data:rec}=await sb.from('clock_records').select('*').eq('employee_id',ME.id).is('clock_out',null).order('clock_in',{ascending:false}).limit(1);
+    if(!rec?.length){toast('No active clock-in found','err');btn.disabled=false;return;}
+    const clockIn=new Date(rec[0].clock_in);const clockOut=new Date();
+    const hours=parseFloat(((clockOut-clockIn)/3600000).toFixed(2));
+    const{error}=await sb.from('clock_records').update({clock_out:clockOut.toISOString(),hours_worked:hours}).eq('id',rec[0].id);
+    if(error){toast(error.message,'err');btn.disabled=false;return;}
+    _clocked=false;toast('Clocked out! '+hours+' hrs recorded.','ok');
+  }
+  btn.disabled=false;await refreshClockStatus();await loadTodaySessions();
+}
+async function loadTodaySessions(){
+  const el=document.getElementById('today-r');if(!el)return;
+  const{data}=await getSB().from('clock_records').select('*').eq('employee_id',ME.id).eq('date',today());
+  const sessions=data||[];const tot=sessions.reduce((a,s)=>a+(parseFloat(s.hours_worked)||0),0);
+  const sum=document.getElementById('today-summary');if(sum&&tot>0)sum.innerHTML=`<span style="font-weight:700;color:var(--teal);">${tot.toFixed(2)} hrs today</span>`;
+  if(!sessions.length){el.innerHTML='<div class="empty" style="padding:22px;"><p>No sessions today yet.</p></div>';return;}
+  el.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>Clock In</th><th>Clock Out</th><th>Hours</th><th>Status</th></tr></thead><tbody>
+  ${sessions.map(s=>`<tr><td>${fmtTime(s.clock_in)}</td><td>${s.clock_out?fmtTime(s.clock_out):'—'}</td><td>${s.hours_worked?'<strong>'+parseFloat(s.hours_worked).toFixed(2)+' hrs</strong>':'<span style="color:var(--muted);">In progress</span>'}</td><td>${s.clock_out?'<span class="badge b-active">Complete</span>':'<span class="badge b-pending">Active</span>'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+async function pgMyHours(){
+  const el=document.getElementById('pg-myhours');
+  el.innerHTML=`<div class="pg-title">My Hours</div><div class="pg-sub">Your work records and earnings</div>
+    <div class="gap" style="margin-bottom:14px;">
+      <input type="date" id="mf" value="${weekStart()}" style="padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:12.5px;outline:none;"/>
+      <input type="date" id="mt" value="${today()}" style="padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:12.5px;outline:none;"/>
+      <button class="btn btn-navy" onclick="loadMyHours()">Load</button>
+    </div>
+    <div class="krow" id="hk"></div>
+    <div class="gc" id="hr-tbl"><div class="empty" style="padding:28px;"><p>Select dates and click Load.</p></div></div>`;
+}
+async function loadMyHours(){
+  const from=document.getElementById('mf').value,to=document.getElementById('mt').value;
+  const rate=parseFloat(ME.rate)||25;
+  const{data}=await getSB().from('clock_records').select('*').eq('employee_id',ME.id).gte('date',from).lte('date',to).order('date');
+  const sessions=data||[];const totalH=sessions.reduce((a,s)=>a+(parseFloat(s.hours_worked)||0),0);
+  document.getElementById('hk').innerHTML=`<div class="kpi" style="border-top:3px solid var(--teal);"><div class="kpi-label">Total Hours</div><div class="kpi-val">${totalH.toFixed(2)}</div></div><div class="kpi" style="border-top:3px solid var(--green);"><div class="kpi-label">Gross Earnings</div><div class="kpi-val">$${(totalH*rate).toFixed(2)}</div></div><div class="kpi" style="border-top:3px solid var(--gold);"><div class="kpi-label">Sessions</div><div class="kpi-val">${sessions.length}</div></div><div class="kpi" style="border-top:3px solid var(--navy);"><div class="kpi-label">Rate/hr</div><div class="kpi-val">$${rate}</div></div>`;
+  const el=document.getElementById('hr-tbl');
+  if(!sessions.length){el.innerHTML='<div class="empty" style="padding:28px;"><p>No sessions found.</p></div>';return;}
+  el.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Clock In</th><th>Clock Out</th><th>Hours</th><th>Earnings</th></tr></thead><tbody>${sessions.map(s=>`<tr><td style="font-weight:600;">${s.date}</td><td>${fmtTime(s.clock_in)}</td><td>${fmtTime(s.clock_out)}</td><td><strong>${parseFloat(s.hours_worked||0).toFixed(2)} hrs</strong></td><td style="color:var(--g2);font-weight:700;">$${(parseFloat(s.hours_worked||0)*rate).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// ── EMPLOYEE DOCUMENTS (improved upload) ─────────────
+async function pgMyDocs(){
+  const el=document.getElementById('pg-mydocs');
+  el.innerHTML=`<div class="pg-title">My Documents</div><div class="pg-sub">Upload your required credentials. Admin reviews each submission.</div>
+    <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:var(--r2);padding:0;overflow:hidden;margin-bottom:16px;">
+      <div style="padding:20px 22px 0;">
+        <div style="color:#fff;font-size:16px;font-weight:700;margin-bottom:4px;">📤 Submit a Document</div>
+        <div style="color:rgba(255,255,255,.45);font-size:12px;">PDF, JPG, PNG, DOCX — stored securely</div>
+      </div>
+      <div style="background:#fff;margin:16px;border-radius:12px;padding:20px;">
+        <div class="fg2" style="margin-bottom:14px;">
+          <div class="fi"><label>Document Type</label><select id="doc-type">
+            <option value="">Select type...</option>
+            <option>License / Certification</option><option>BLS/CPR Card</option><option>ACLS Certificate</option>
+            <option>PALS Certificate</option><option>TB Test / CXR Results</option><option>Drug Screen Results</option>
+            <option>Background Check</option><option>MMR / Vaccination Record</option><option>Covid Vaccination Card</option>
+            <option>Flu Shot Record</option><option>Physical Exam</option><option>Resume / Application</option>
+            <option>OIG / NSOPW / SAM Check</option><option>Handbook Acknowledgement</option>
+            <option>Annual Core Mandatory Exam</option><option>Skills Checklist</option><option>Other</option>
+          </select></div>
+          <div class="fi"><label>Description (optional)</label><input type="text" id="doc-name" placeholder="e.g. BLS Card expires 2026"/></div>
+        </div>
+        <div id="drop-zone" style="border:2.5px dashed #d1d5db;border-radius:12px;padding:32px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#f9f7f4;" 
+          onclick="document.getElementById('doc-file-input').click()" 
+          ondragover="event.preventDefault();this.style.borderColor='var(--navy)';this.style.background='#f0f4ff';" 
+          ondragleave="this.style.borderColor='#d1d5db';this.style.background='#f9f7f4';" 
+          ondrop="handleFileDrop(event)">
+          <div style="font-size:40px;margin-bottom:8px;">📁</div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);" id="drop-label">Click to browse or drag & drop your file here</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:5px;">PDF · JPG · PNG · DOCX — up to 20MB</div>
+        </div>
+        <input type="file" id="doc-file-input" accept=".pdf,.jpg,.jpeg,.png,.docx,.doc" style="display:none" onchange="handleFileSelect(this)"/>
+        <div id="file-preview" style="display:none;margin-top:12px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">✅</span><span id="file-preview-name" style="font-size:13px;font-weight:700;color:var(--g2);"></span>
+          <button onclick="_selFile=null;document.getElementById('file-preview').style.display='none';document.getElementById('drop-label').textContent='Click to browse or drag & drop your file here';" style="margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;">✕</button>
+        </div>
+        <div id="upload-progress" style="display:none;margin-top:12px;">
+          <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div id="upload-bar" style="height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));width:0%;transition:width .3s;border-radius:4px;"></div></div>
+          <div id="upload-pct" style="font-size:12px;color:var(--muted);margin-top:5px;text-align:center;">Uploading...</div>
+        </div>
+        <button class="btn btn-navy btn-full" id="doc-submit-btn" onclick="submitMyDoc()" style="margin-top:14px;height:48px;font-size:15px;">📤 Submit Document</button>
+        <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;">⚠️ Make sure you select a document type AND attach a file before submitting.</p>
+      </div>
+    </div>
+    <div class="gc"><div class="gc-head"><h3>📋 My Submissions</h3></div><div id="my-doc-list"><div class="empty" style="padding:26px;"><span class="spin spin-d"></span></div></div></div>`;
+  await loadMyDocList();
+}
+
+function handleFileDrop(e){
+  e.preventDefault();
+  e.currentTarget.style.borderColor='#d1d5db';e.currentTarget.style.background='#f9f7f4';
+  const f=e.dataTransfer.files[0];if(f)setSelectedFile(f);
+}
+function handleFileSelect(input){if(input.files[0])setSelectedFile(input.files[0]);}
+function setSelectedFile(f){
+  _selFile=f;
+  const preview=document.getElementById('file-preview');
+  const previewName=document.getElementById('file-preview-name');
+  if(preview)preview.style.display='flex';
+  if(previewName)previewName.textContent=f.name+' ('+Math.round(f.size/1024)+'KB)';
+  document.getElementById('drop-label').textContent='File ready: '+f.name;
+}
+
+async function submitMyDoc(){
+  const type=document.getElementById('doc-type').value;
+  if(!type){toast('Please select a document type first','err');return;}
+  if(!_selFile){toast('Please select a file to upload','err');return;}
+  if(_selFile.size>20*1024*1024){toast('File too large — max 20MB','err');return;}
+  const btn=document.getElementById('doc-submit-btn');btn.innerHTML='<span class="spin"></span> Uploading...';btn.disabled=true;
+  const prog=document.getElementById('upload-progress');const bar=document.getElementById('upload-bar');const pct=document.getElementById('upload-pct');
+  if(prog)prog.style.display='block';
+  try{
+    const sb=getSB();
+    const ext=_selFile.name.split('.').pop().toLowerCase();
+    const safeName=_selFile.name.replace(/[^a-zA-Z0-9.\-_]/g,'_');
+    const path=`${ME.id}/${Date.now()}_${safeName}`;
+    if(bar)bar.style.width='25%';if(pct)pct.textContent='Uploading file...';
+    const{error:ue}=await sb.storage.from('documents').upload(path,_selFile,{upsert:true,contentType:_selFile.type||'application/octet-stream'});
+    if(ue)throw new Error('Upload failed: '+ue.message);
+    if(bar)bar.style.width='65%';if(pct)pct.textContent='Saving record...';
+    const{data:{publicUrl}}=sb.storage.from('documents').getPublicUrl(path);
+    const desc=document.getElementById('doc-name').value.trim();
+    const{error:de}=await sb.from('documents').insert({
+      employee_id:ME.id,employee_name:ME.name,doc_type:type,
+      file_name:desc||_selFile.name,file_url:publicUrl,file_path:path,status:'Pending'
+    });
+    if(de)throw new Error('Record save failed: '+de.message);
+    if(bar)bar.style.width='100%';if(pct)pct.textContent='✅ Uploaded successfully!';
+    setTimeout(()=>{if(prog)prog.style.display='none';},2000);
+    toast('✅ Document uploaded! Admin will review shortly.','ok');
+    _selFile=null;
+    document.getElementById('doc-type').value='';
+    document.getElementById('doc-name').value='';
+    document.getElementById('drop-label').textContent='Click to browse or drag & drop your file here';
+    const preview=document.getElementById('file-preview');if(preview)preview.style.display='none';
+    document.getElementById('doc-file-input').value='';
+    btn.innerHTML='📤 Submit Document';btn.disabled=false;
+    await loadMyDocList();
+  }catch(e){
+    btn.innerHTML='📤 Submit Document';btn.disabled=false;
+    if(prog)prog.style.display='none';
+    toast(e.message,'err');
+    console.error('Upload error:',e);
+  }
+}
+
+async function loadMyDocList(){
+  const el=document.getElementById('my-doc-list');if(!el)return;
+  const{data:docs}=await getSB().from('documents').select('*').eq('employee_id',ME.id).order('uploaded_at',{ascending:false});
+  if(!docs?.length){el.innerHTML='<div class="empty" style="padding:32px;"><div style="font-size:32px;margin-bottom:8px;">📭</div><p>No documents submitted yet.</p></div>';return;}
+  const icons={Approved:'✅',Rejected:'❌',Pending:'⏳'};
+  el.innerHTML=`<div style="padding:14px;display:grid;gap:10px;">
+  ${docs.map(d=>`<div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+    <div style="padding:14px 16px;display:flex;align-items:center;gap:14px;">
+      <div style="width:42px;height:42px;border-radius:10px;background:${d.status==='Approved'?'var(--gbg)':d.status==='Rejected'?'var(--rbg)':'var(--obg)'};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${icons[d.status||'Pending']||'⏳'}</div>
+      <div style="flex:1;">
+        <div style="font-size:13.5px;font-weight:700;color:var(--navy);">${d.doc_type}</div>
+        <div style="font-size:11.5px;color:var(--muted);">Submitted ${d.uploaded_at?new Date(d.uploaded_at).toLocaleDateString():''}${d.file_name?' · '+d.file_name:''}</div>
+        ${d.notes&&d.notes!=='—'?`<div style="font-size:11.5px;color:var(--orange);margin-top:2px;">Admin note: ${d.notes}</div>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span class="badge ${d.status==='Approved'?'b-approved':d.status==='Rejected'?'b-rejected':'b-pending'}">${d.status||'Pending'}</span>
+        ${d.file_url?`<a href="${d.file_url}" target="_blank" class="btn btn-teal btn-sm" style="text-decoration:none;">View</a>`:''}
+      </div>
+    </div>
+  </div>`).join('')}
+  </div>`;}
+
+async function pgMyProfile(){
+  const el=document.getElementById('pg-myprofile');
+  el.innerHTML=`<div class="pg-title">My Profile</div><div class="pg-sub">Your employee details</div><div class="empty"><span class="spin spin-d"></span></div>`;
+  const{data:e}=await getSB().from('staff_profiles').select('*').eq('employee_id',ME.id).single();
+  if(!e){el.innerHTML='<div class="pg-title">My Profile</div><div class="empty"><p>Profile not found.</p></div>';return;}
+  el.innerHTML=`<div class="pg-title">My Profile</div><div class="pg-sub">Your employee details</div>
+    <div class="emp-hero"><div class="emp-av">${ini(e.full_name)}</div><div>
+      <div class="emp-av-name">${e.full_name}</div>
+      <div class="emp-av-meta">${e.employee_id} · ${e.position||'Staff'}</div>
+      ${e.email?`<div class="emp-av-meta">✉ ${e.email}</div>`:''}
+      ${e.phone?`<div class="emp-av-meta">📞 ${e.phone}</div>`:''}
+      ${e.rate?`<div class="emp-av-meta">💰 $${e.rate}/hr</div>`:''}
+    </div></div>
+    <div class="detail-sec"><div class="detail-sec-title">My Information</div><div class="detail-grid">
+      <div class="di"><label>Employee ID</label><span>${e.employee_id||'—'}</span></div>
+      <div class="di"><label>Date of Birth</label><span>${fmtDate(e.dob)||'—'}</span></div>
+      <div class="di"><label>Hire Date</label><span>${fmtDate(e.hire_date)||'—'}</span></div>
+      <div class="di"><label>Facility</label><span>${e.facility||'—'}</span></div>
+    </div></div>
+    <div class="detail-sec"><div class="detail-sec-title">My Credentials Status</div><div class="detail-grid">
+      <div class="di"><label>License Expiry</label><span class="${ccls(e.license_expiry)}">${fmtDate(e.license_expiry)||'—'}</span></div>
+      <div class="di"><label>BLS/CPR</label><span class="${ccls(e.bls_expiry)}">${fmtDate(e.bls_expiry)||'—'}</span></div>
+      <div class="di"><label>TB Test/CXR</label><span class="${ccls(e.tb_test_date)}">${fmtDate(e.tb_test_date)||'—'}</span></div>
+      <div class="di"><label>Drug Screen</label><span class="${ccls(e.drug_screen_date)}">${fmtDate(e.drug_screen_date)||'—'}</span></div>
+      <div class="di"><label>Background Check</label><span class="${ccls(e.background_check_date)}">${fmtDate(e.background_check_date)||'—'}</span></div>
+    </div></div>`;
+}
+
+// ── SESSION RESTORE ─────────────────────────────────
+window.addEventListener('DOMContentLoaded',async()=>{
+  const dobInput=document.getElementById('r-dob');
+  if(dobInput)dobInput.max=new Date().toISOString().split('T')[0];
+  if(!checkConfig())return;
+  const sb=getSB();
+  const{data:{session}}=await sb.auth.getSession();
+  if(session?.user){
+    const{data:profile}=await sb.from('staff_profiles').select('*').eq('auth_uid',session.user.id).single();
+    if(profile)bootDash(buildEmpFromProfile(session.user,profile));
+  }
+});
+</script>
+</body>
+</html>
